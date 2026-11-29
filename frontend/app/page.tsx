@@ -102,6 +102,8 @@ export default function Home({ initialSection }: { initialSection?: string }) {
         </div>
       </section>
 
+      <SelectedWork />
+
       <section className="manifesto-section" id="about">
         <div className="manifesto-inner section-shell">
           <div className="eyebrow"><span className="eyebrow-line" /> A partner for the whole picture</div>
@@ -146,8 +148,6 @@ export default function Home({ initialSection }: { initialSection?: string }) {
       </section>
 
       <StudioGallery />
-
-      <SelectedWork />
 
       <section className="contact-section section-shell" id="contact">
         <div className="contact-card">

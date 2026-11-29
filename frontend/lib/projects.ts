@@ -1,3 +1,17 @@
+export type ProjectFeedback = {
+  quote: string;
+  name: string;
+  role: string;
+};
+
+export type ProjectFeature = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  items: { title: string; description: string }[];
+  stats: string[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -8,6 +22,8 @@ export type Project = {
   tags: string[];
   image: string;
   imageAlt: string;
+  feedback?: ProjectFeedback[];
+  feature?: ProjectFeature;
 };
 
 export const projects: Project[] = [
@@ -28,6 +44,31 @@ export const projects: Project[] = [
     tags: ["Consultancy", "AI tools", "Website"],
     image: "/images/projects/real/precog-safety.webp",
     imageAlt: "Construction workers at an industrial site for Precog Safety",
+    feature: {
+      eyebrow: "Inside the build",
+      title: "One site, four live AI safety tools.",
+      description:
+        "The AI Safety Suite sits inside the consultancy site instead of feeling like a separate product. Visitors can move from an industry or service page straight into the tool that fits their job.",
+      items: [
+        {
+          title: "Safety consultant",
+          description: "Guidance on the HSE question in hand, with the right next step to take.",
+        },
+        {
+          title: "Risk & RAMS",
+          description: "Risk assessments and method statements shaped around the actual task.",
+        },
+        {
+          title: "Document review",
+          description: "Policies and safety documents checked for gaps before they are issued.",
+        },
+        {
+          title: "Safety plans",
+          description: "Practical site plans that teams can read, follow and update.",
+        },
+      ],
+      stats: ["UK-focused content", "High-hazard industries", "Training & certification", "Wellbeing support"],
+    },
   },
   {
     slug: "luxury-stay-hms",
@@ -64,6 +105,28 @@ export const projects: Project[] = [
     tags: ["AI", "Voice entry", "Billing"],
     image: "/images/projects/real/munshi-ai.webp",
     imageAlt: "Retail shop shelves with products on display",
+    // Sample feedback copy. Replace these quotes and attributions with approved
+    // client wording before publishing the site.
+    feedback: [
+      {
+        quote:
+          "Earlier the register was a notebook and billing took the whole evening. Now I say the sale once and the bill goes straight to the customer.",
+        name: "Shop owner",
+        role: "Retail store, Lahore",
+      },
+      {
+        quote:
+          "Stock and account entries stay straight without a separate register. Even on a busy day I can see what has been sold and what is due.",
+        name: "Store manager",
+        role: "Grocery retail, Karachi",
+      },
+      {
+        quote:
+          "The customer gets the bill on their phone before they leave the counter. That has changed how we close the day.",
+        name: "Sales assistant",
+        role: "Neighbourhood shop, Islamabad",
+      },
+    ],
   },
   {
     slug: "ride-booking",

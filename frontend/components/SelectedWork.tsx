@@ -1,23 +1,105 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "../lib/projects";
+import MarqueeMotion from "./MarqueeMotion";
+import { projects, type Project } from "../lib/projects";
 
-function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
+function ArrowIcon() {
   return (
-    <svg
-      aria-hidden="true"
-      className={diagonal ? "arrow-icon arrow-icon-diagonal" : "arrow-icon"}
-      viewBox="0 0 20 20"
-      fill="none"
-    >
+    <svg aria-hidden="true" className="arrow-icon arrow-icon-diagonal" viewBox="0 0 20 20" fill="none">
       <path d="M3.5 10h12m-5-5 5 5-5 5" />
     </svg>
+  );
+}
+
+function ProjectReelCard({
+  project,
+  index,
+  duplicate = false,
+}: {
+  project: Project;
+  index: number;
+  duplicate?: boolean;
+}) {
+  const featured = Boolean(project.feature);
+  const teaser = project.feedback?.[0];
+  // The reel sits directly below the hero: load the first tiles up front.
+  const priority = !duplicate && index < 3;
+
+  return (
+    <article
+      className={
+        featured
+          ? "reel-card reel-card-featured"
+          : teaser
+            ? "reel-card reel-card-voice"
+            : "reel-card"
+      }
+      aria-hidden={duplicate || undefined}
+    >
+      <Image
+        src={project.image}
+        alt={duplicate ? "" : project.imageAlt}
+        fill
+        sizes={featured ? "(max-width: 700px) 84vw, 460px" : "(max-width: 700px) 84vw, 340px"}
+        loading={duplicate ? "lazy" : "eager"}
+        fetchPriority={priority ? "high" : "auto"}
+        preload={priority}
+        decoding={priority ? "sync" : "async"}
+      />
+      <span className="reel-card-shade" aria-hidden="true" />
+
+      <div className="reel-card-body">
+        <div className="reel-card-top">
+          <span className="reel-card-category">{project.category}</span>
+        </div>
+
+        <div className="reel-card-bottom">
+          <h3>{project.title}</h3>
+          <p className="reel-card-summary">{project.summary}</p>
+          {teaser && (
+            <p className="reel-card-quote">&ldquo;{teaser.quote}&rdquo;</p>
+          )}
+        </div>
+
+        <span className="reel-card-cta" aria-hidden="true"><ArrowIcon /></span>
+      </div>
+
+      {!duplicate && (
+        <Link
+          className="reel-card-hit"
+          href={`/work#${project.slug}`}
+          aria-label={`View the ${project.title} case study`}
+        />
+      )}
+    </article>
+  );
+}
+
+function ProjectReelGroup({ duplicate = false }: { duplicate?: boolean }) {
+  return (
+    <div
+      className={
+        duplicate ? "projects-marquee-group projects-marquee-group-clone" : "projects-marquee-group"
+      }
+      aria-hidden={duplicate || undefined}
+    >
+      {projects.map((project, index) => (
+        <ProjectReelCard
+          key={`${project.slug}-${duplicate ? "clone" : "main"}`}
+          project={project}
+          index={index}
+          duplicate={duplicate}
+        />
+      ))}
+    </div>
   );
 }
 
 export default function SelectedWork() {
   return (
     <section className="work-section section-shell" id="work">
+      <MarqueeMotion />
+
       <div className="section-heading work-heading">
         <div>
           <div className="eyebrow"><span className="eyebrow-line" /> Selected work</div>
@@ -29,35 +111,17 @@ export default function SelectedWork() {
         </p>
       </div>
 
-      <div className="work-grid">
-        {projects.map((project, index) => (
-          <article className="work-card" key={project.slug}>
-            <div className="work-card-media">
-              <Image
-                src={project.image}
-                alt={project.imageAlt}
-                fill
-                sizes="(max-width: 650px) 100vw, (max-width: 900px) 50vw, 33vw"
-                loading="lazy"
-              />
-              <span className="work-card-index">{String(index + 1).padStart(2, "0")}</span>
-            </div>
-            <div className="work-card-top">
-              <span className="work-category">{project.category}</span>
-            </div>
-            <h3>{project.title}</h3>
-            <p>{project.summary}</p>
-            <Link className="text-link work-link" href={`/work#${project.slug}`}>
-              View case study <ArrowIcon diagonal />
-            </Link>
-          </article>
-        ))}
+      <div className="projects-marquee" role="region" aria-label="Selected projects reel">
+        <div className="projects-marquee-track">
+          <ProjectReelGroup />
+          <ProjectReelGroup duplicate />
+        </div>
       </div>
 
       <div className="work-footer">
         <p>All projects, in more detail.</p>
         <Link className="text-link" href="/work">
-          See all work <ArrowIcon />
+          See all work <svg aria-hidden="true" className="arrow-icon" viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12m-5-5 5 5-5 5" /></svg>
         </Link>
       </div>
     </section>

@@ -46,6 +46,17 @@ export function createMetadata({
     title,
     description,
     alternates: { canonical: pageUrl },
+    /* Google reads the favicon from the home page's <link rel="icon"> tags.
+       Declare every variant explicitly so it always picks the Draxvane mark,
+       never a default globe or a stale cached icon. */
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
+        { url: "/icon.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     openGraph: {
       type: "website",
       locale: "en_US",

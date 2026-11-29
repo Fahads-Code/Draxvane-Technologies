@@ -133,6 +133,56 @@ export default function WorkPage() {
                   </div>
                 </div>
               </div>
+
+              {project.feature && (
+                <div className="case-feature">
+                  <div className="case-feature-head">
+                    <div className="eyebrow"><span className="eyebrow-line" /> {project.feature.eyebrow}</div>
+                    <h3>{project.feature.title}</h3>
+                    <p>{project.feature.description}</p>
+                  </div>
+                  <div className="case-feature-grid">
+                    {project.feature.items.map((item, itemIndex) => (
+                      <article className="case-feature-item" key={item.title}>
+                        <span className="case-feature-number">
+                          {String(itemIndex + 1).padStart(2, "0")}
+                        </span>
+                        <h4>{item.title}</h4>
+                        <p>{item.description}</p>
+                      </article>
+                    ))}
+                  </div>
+                  <div className="case-feature-stats">
+                    {project.feature.stats.map((stat) => (
+                      <span key={stat}><i aria-hidden="true" /> {stat}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {project.feedback && (
+                <section
+                  className="case-feedback"
+                  aria-label={`Client feedback for ${project.title}`}
+                >
+                  <div className="case-feedback-head">
+                    <div className="eyebrow"><span className="eyebrow-line" /> Client feedback</div>
+                    <h3>From the people who use it.</h3>
+                  </div>
+                  <div className="case-feedback-grid">
+                    {project.feedback.map((item) => (
+                      <figure className="case-feedback-card" key={item.quote}>
+                        <span className="case-feedback-mark" aria-hidden="true">&ldquo;</span>
+                        <blockquote>{item.quote}</blockquote>
+                        <figcaption>
+                          <strong>{item.name}</strong>
+                          <span>{item.role}</span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              )}
             </article>
           ))}
         </div>
