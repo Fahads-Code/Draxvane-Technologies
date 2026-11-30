@@ -176,7 +176,7 @@ export default function ContactPage() {
 
           <div className="contact-form-footer">
             <p className={`contact-form-status ${statusType}`} role="status" aria-live="polite">
-              {status || "We usually reply within 1–2 business days."}
+              {status || "We usually reply within 1–2 hours"}
             </p>
             <button className="button button-primary" type="submit" disabled={isSubmitting}>
               {isSubmitting ? "Sending..." : "Send inquiry"} <ArrowIcon />

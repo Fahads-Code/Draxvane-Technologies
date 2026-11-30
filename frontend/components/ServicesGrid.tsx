@@ -1,9 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const services = [
+type Service = {
+  number: string;
+  image: string;
+  title: string;
+  description: string;
+  details: string[];
+};
+
+const services: Service[] = [
   {
     number: "01",
     image: "/images/services/custom-software.webp",
@@ -158,6 +167,20 @@ const services = [
   },
 ];
 
+/* Service panels with a live detail page. */
+const detailPageSlugs: Record<string, string> = {
+  "01": "custom-software",
+  "02": "websites-ecommerce",
+  "03": "wordpress-shopify",
+  "04": "mobile-apps",
+  "05": "game-development",
+  "06": "graphic-design",
+  "07": "ai-automation",
+  "08": "ai-media",
+  "09": "data-operations",
+  "10": "digital-marketing",
+};
+
 function ArrowIcon() {
   return (
     <svg aria-hidden="true" className="arrow-icon arrow-icon-diagonal" viewBox="0 0 20 20" fill="none">
@@ -286,14 +309,30 @@ export default function ServicesGrid() {
                         </span>
                       ))}
                     </div>
-                    <button
-                      className="service-detail-close"
-                      type="button"
-                      aria-label={`Close ${rowActiveService.title} details`}
-                      onClick={() => toggleService(rowActiveService.number)}
-                    >
-                      Close <ArrowIcon />
-                    </button>
+                    <div className="service-detail-actions">
+                      {detailPageSlugs[rowActiveService.number] && (
+                        <Link
+                          className="button button-primary service-detail-next"
+                          href={`/services/${detailPageSlugs[rowActiveService.number]}`}
+                        >
+                          View details <ArrowIcon />
+                        </Link>
+                      )}
+                      <Link
+                        className="button button-primary service-detail-next"
+                        href="/contact"
+                      >
+                        Talk to us <ArrowIcon />
+                      </Link>
+                      <button
+                        className="service-detail-close"
+                        type="button"
+                        aria-label={`Close ${rowActiveService.title} details`}
+                        onClick={() => toggleService(rowActiveService.number)}
+                      >
+                        Close <ArrowIcon />
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}

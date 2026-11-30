@@ -19,7 +19,6 @@ export type Project = {
   summary: string;
   overview: string;
   contributions: string[];
-  tags: string[];
   image: string;
   imageAlt: string;
   feedback?: ProjectFeedback[];
@@ -41,7 +40,6 @@ export const projects: Project[] = [
       "Service, industry and insight content templates",
       "Responsive build with a UK-focused content layout",
     ],
-    tags: ["Consultancy", "AI tools", "Website"],
     image: "/images/projects/real/precog-safety.webp",
     imageAlt: "Construction workers at an industrial site for Precog Safety",
     feature: {
@@ -84,7 +82,6 @@ export const projects: Project[] = [
       "Staff task assignment and daily operations view",
       "Billing, payments and operational reporting",
     ],
-    tags: ["Hotel software", "Operations", "Dashboard"],
     image: "/images/projects/real/luxury-stay.webp",
     imageAlt: "Luxury hotel pool and terrace",
   },
@@ -102,7 +99,6 @@ export const projects: Project[] = [
       "Automatic bill generation from each sale",
       "Bill delivery to the customer's number",
     ],
-    tags: ["AI", "Voice entry", "Billing"],
     image: "/images/projects/real/munshi-ai.webp",
     imageAlt: "Retail shop shelves with products on display",
     // Sample feedback copy. Replace these quotes and attributions with approved
@@ -142,7 +138,6 @@ export const projects: Project[] = [
       "Live ride status from acceptance to drop-off",
       "Driver-side trip view and booking history",
     ],
-    tags: ["Mobile app", "Booking", "Maps"],
     image: "/images/projects/real/ride-booking.webp",
     imageAlt: "Car on a city road for the ride booking app",
   },
@@ -160,7 +155,6 @@ export const projects: Project[] = [
       "Review and edit the report before sharing",
       "Export a ready-to-send summary",
     ],
-    tags: ["AI", "Reports", "Web app"],
     image: "/images/projects/real/interview-report.webp",
     imageAlt: "Team in an interview meeting around a table",
   },
@@ -178,7 +172,6 @@ export const projects: Project[] = [
       "Skill gap view with suggested learning steps",
       "Saved plan that can be updated over time",
     ],
-    tags: ["Web app", "Career", "Planning"],
     image: "/images/projects/real/careerpath-v2.webp",
     imageAlt: "Career planning notes and a laptop on a desk for CareerPath",
   },
@@ -196,7 +189,6 @@ export const projects: Project[] = [
       "Practical tips linked to the habits being tracked",
       "Weekly summary of the changes made",
     ],
-    tags: ["Mobile app", "Habits", "Sustainability"],
     image: "/images/projects/real/sustainable-living.webp",
     imageAlt: "Green forest light for the Sustainable Living App",
   },

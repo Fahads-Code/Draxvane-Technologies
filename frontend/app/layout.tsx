@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import FloatingWhatsApp from "../components/FloatingWhatsApp";
 import JsonLd from "../components/JsonLd";
 import ScrollReveal from "../components/ScrollReveal";
 import { createMetadata } from "./seo";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={siteSchema} />
         <ScrollReveal />
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

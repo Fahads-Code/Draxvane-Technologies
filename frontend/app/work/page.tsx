@@ -115,9 +115,6 @@ export default function WorkPage() {
                 <div className="case-intro">
                   <h2>{project.title}</h2>
                   <p className="case-summary">{project.summary}</p>
-                  <div className="case-tags">
-                    {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
                 </div>
 
                 <div className="case-detail">

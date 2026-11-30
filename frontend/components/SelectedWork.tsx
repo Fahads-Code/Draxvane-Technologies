@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import MarqueeMotion from "./MarqueeMotion";
+import ReelLoop from "./ReelLoop";
 import { projects, type Project } from "../lib/projects";
 
 function ArrowIcon() {
@@ -15,15 +16,17 @@ function ProjectReelCard({
   project,
   index,
   duplicate = false,
+  loop = false,
 }: {
   project: Project;
   index: number;
   duplicate?: boolean;
+  loop?: boolean;
 }) {
   const featured = Boolean(project.feature);
   const teaser = project.feedback?.[0];
   // The reel sits directly below the hero: load the first tiles up front.
-  const priority = !duplicate && index < 3;
+  const priority = !duplicate && !loop && index < 3;
 
   return (
     <article
@@ -40,8 +43,12 @@ function ProjectReelCard({
         src={project.image}
         alt={duplicate ? "" : project.imageAlt}
         fill
-        sizes={featured ? "(max-width: 700px) 84vw, 460px" : "(max-width: 700px) 84vw, 340px"}
-        loading={duplicate ? "lazy" : "eager"}
+        sizes={
+          featured
+            ? "(max-width: 420px) 84vw, (max-width: 700px) 340px, 460px"
+            : "(max-width: 420px) 84vw, 340px"
+        }
+        loading={duplicate || loop ? "lazy" : "eager"}
         fetchPriority={priority ? "high" : "auto"}
         preload={priority}
         decoding={priority ? "sync" : "async"}
@@ -75,20 +82,31 @@ function ProjectReelCard({
   );
 }
 
-function ProjectReelGroup({ duplicate = false }: { duplicate?: boolean }) {
+function ProjectReelGroup({
+  duplicate = false,
+  loop = false,
+}: {
+  duplicate?: boolean;
+  loop?: boolean;
+}) {
   return (
     <div
       className={
-        duplicate ? "projects-marquee-group projects-marquee-group-clone" : "projects-marquee-group"
+        duplicate
+          ? "projects-marquee-group projects-marquee-group-clone"
+          : loop
+            ? "projects-marquee-group projects-marquee-group-loop"
+            : "projects-marquee-group"
       }
       aria-hidden={duplicate || undefined}
     >
       {projects.map((project, index) => (
         <ProjectReelCard
-          key={`${project.slug}-${duplicate ? "clone" : "main"}`}
+          key={`${project.slug}-${duplicate ? "clone" : loop ? "loop" : "main"}`}
           project={project}
           index={index}
           duplicate={duplicate}
+          loop={loop}
         />
       ))}
     </div>
@@ -99,6 +117,7 @@ export default function SelectedWork() {
   return (
     <section className="work-section section-shell" id="work">
       <MarqueeMotion />
+      <ReelLoop />
 
       <div className="section-heading work-heading">
         <div>
@@ -115,6 +134,7 @@ export default function SelectedWork() {
         <div className="projects-marquee-track">
           <ProjectReelGroup />
           <ProjectReelGroup duplicate />
+          <ProjectReelGroup loop />
         </div>
       </div>
 
