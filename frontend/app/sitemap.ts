@@ -4,7 +4,7 @@ import { siteUrl } from "./seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const staticPaths = ["", "/work", "/services", "/approach", "/about", "/contact"];
+  const staticPaths = ["", "/work", "/services", "/approach", "/about", "/contact", "/book"];
 
   return [
     ...staticPaths.map((path) => ({

@@ -10,13 +10,13 @@ import { pageSchema } from "../structured-data";
 const cofounders = [
   {
     name: "Muneeb Mushtaq",
-    image: "/Muneeb Final.webp",
+    image: "/images/about/cofounder-muneeb.webp",
     description:
       "Helping shape our vision for thoughtful digital work built around what businesses need.",
   },
   {
     name: "Syed Abdul Babar",
-    image: "/Professional Office Headshot.webp",
+    image: "/images/about/cofounder-babar.webp",
     description:
       "Working with the team to bring practical, polished digital ideas to life.",
   },
@@ -78,6 +78,15 @@ export default function AboutPage() {
       </header>
 
       <section className="about-hero section-shell">
+        <div className="about-hero-bg" aria-hidden="true">
+          <Image
+            src="/images/about/team-at-work.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            priority
+          />
+        </div>
         <div className="about-hero-copy">
           <div className="eyebrow">
             <span className="eyebrow-line" /> Draxvane Technologies · Full-service digital agency
@@ -121,7 +130,7 @@ export default function AboutPage() {
         <div className="about-person-card about-founder-card about-founder-feature-card">
           <div className="about-founder-photo">
             <Image
-              src="/Founder.webp"
+              src="/images/about/founder.webp"
               alt="Fahad Mehmood, Founder of Draxvane Technologies"
               fill
               sizes="(max-width: 700px) 260px, 320px"
@@ -203,6 +212,14 @@ export default function AboutPage() {
         <div className="about-team-grid about-team-lead-grid">
           <article className="about-person-card about-team-card about-team-lead-card">
             <div className="about-team-lead-visual" aria-hidden="true">
+              <Image
+                src="/images/about/wordpress-shopify-sm.webp"
+                alt=""
+                fill
+                sizes="(max-width: 700px) 260px, 290px"
+                loading="lazy"
+              />
+              <span className="about-team-lead-scrim" />
               <div className="about-team-lead-orbit" />
               <div className="about-team-lead-monogram">EW</div>
               <span className="about-lead-chip about-lead-chip-wordpress">

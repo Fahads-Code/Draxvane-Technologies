@@ -20,30 +20,39 @@ import "./service-page.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-const proofCopy: Record<string, { problem: string; solution: string }> = {
+const proofCopy: Record<
+  string,
+  { problem: string; solution: string; result: string }
+> = {
   "luxury-stay-hms": {
     problem: "Rooms, guests, bookings, housekeeping and billing were tracked across separate tools.",
     solution: "One system brings reservations, guest records, staff tasks and reporting together.",
+    result: "Staff and managers work from one source of truth instead of chasing updates.",
   },
   "munshi-ai": {
     problem: "Shopkeepers wrote entries in a register and prepared bills by hand.",
     solution: "Speak a sale, and the app records it, updates stock and sends the bill to the customer.",
+    result: "Sales are captured as they happen, with stock and billing kept in step.",
   },
   "precog-safety": {
     problem: "A broad consulting offer and four AI tools needed one clear place to live.",
     solution: "A responsive site organised around services, industries and insights, with the AI Safety Suite built in.",
+    result: "One clear site explains the offer and gives each tool a place to be explored.",
   },
   "ai-interview-report-generator": {
     problem: "Interview write-ups meant pulling the same points into a report every time.",
     solution: "Notes and transcripts become a consistent report with key points, quotes and follow-ups.",
+    result: "Reports come out consistent and ready to share, without repeated formatting.",
   },
   "ride-booking": {
     problem: "Customers were switching between calls, messages and cash to arrange a ride.",
     solution: "One app handles requests, fare details, driver assignment and live trip status.",
+    result: "Requests, fares and trip status are clear to customers and drivers alike.",
   },
   "sustainable-living-app": {
     problem: "Sustainable living felt like a long list of rules that were hard to keep up with.",
     solution: "The app logs everyday choices and shows the small improvements that add up over time.",
+    result: "Everyday choices turn into visible progress people can keep up with.",
   },
 };
 
@@ -156,6 +165,39 @@ function CapabilityIcon({ name }: { name: ServiceIconName }) {
   }
 }
 
+function CheckIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+      <path d="m4.5 10.5 3.5 3.5 7.5-8" />
+    </svg>
+  );
+}
+
+function SectionIntro({
+  id,
+  index,
+  label,
+  title,
+  lead,
+}: {
+  id: string;
+  index: string;
+  label: string;
+  title: string;
+  lead?: string;
+}) {
+  return (
+    <div className="service-section-head">
+      <div className="eyebrow">
+        <span className="eyebrow-line" />
+        <span className="service-section-index">{index}</span> {label}
+      </div>
+      <h2 id={id}>{title}</h2>
+      {lead ? <p className="service-section-lead">{lead}</p> : null}
+    </div>
+  );
+}
+
 export default async function ServiceDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const service = getService(slug);
@@ -195,19 +237,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </header>
 
       <div className="section-shell">
-        <nav className="service-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span className="divider" aria-hidden="true">/</span>
-          <Link href="/services">Services</Link>
-          <span className="divider" aria-hidden="true">/</span>
-          <span aria-current="page">{service.title}</span>
-        </nav>
-
         <section className="service-hero" aria-labelledby="service-page-title">
-          <div className="service-hero-bg">
+          <div className="service-hero-bg" aria-hidden="true">
             <Image
               src={service.heroImage}
-              alt={service.heroImageAlt}
+              alt=""
               fill
               sizes="100vw"
               preload
@@ -215,26 +249,70 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             />
           </div>
           <div className="service-hero-content">
-            <div className="eyebrow"><span className="eyebrow-line" /> {service.title}</div>
+            <div className="eyebrow service-hero-eyebrow">
+              <span className="eyebrow-line" /> {service.title}
+            </div>
             <h1 id="service-page-title">{service.heroHeadline}</h1>
             <p className="service-hero-support">{service.heroSupport}</p>
             <div className="service-hero-actions">
               <a className="button button-primary service-whatsapp" href={whatsappLink} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon /> Chat on WhatsApp
               </a>
-              <Link className="button service-button-outline" href={bookingUrl}>
+              <Link className="button service-button-outline" href={`${bookingUrl}?service=${service.slug}`}>
                 Book a free consultation <ArrowIcon />
               </Link>
             </div>
           </div>
         </section>
 
+        <section className="service-section service-fit-section" aria-labelledby="service-fit-title">
+          <SectionIntro
+            id="service-fit-title"
+            index="01"
+            label="At a glance"
+            title="Built for your situation, not a template."
+            lead="Here is who this helps, and what you will have when the work is done."
+          />
+          <div className="service-fit-grid">
+            <article className="service-fit-card">
+              <div className="service-fit-card-head">
+                <span className="service-fit-icon"><CapabilityIcon name="flow" /></span>
+                <div>
+                  <span className="service-fit-kicker">Who it&apos;s for</span>
+                  <h3>Good fit if you...</h3>
+                </div>
+              </div>
+              <ul className="service-fit-list">
+                {service.idealFor.map((item) => (
+                  <li key={item}><CheckIcon /> {item}</li>
+                ))}
+              </ul>
+            </article>
+            <article className="service-fit-card is-outcome">
+              <div className="service-fit-card-head">
+                <span className="service-fit-icon"><CapabilityIcon name="spark" /></span>
+                <div>
+                  <span className="service-fit-kicker">What you get</span>
+                  <h3>You&apos;ll walk away with...</h3>
+                </div>
+              </div>
+              <ul className="service-fit-list">
+                {service.outcomes.map((item) => (
+                  <li key={item}><CheckIcon /> {item}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </section>
+
         <section className="service-section" aria-labelledby="what-we-build-title">
-          <div className="eyebrow"><span className="eyebrow-line" /> What we build</div>
-          <h2 id="what-we-build-title">The work we can take on for you.</h2>
-          <p className="service-section-lead">
-            Each project is shaped around your actual needs. These are the common pieces we put together.
-          </p>
+          <SectionIntro
+            id="what-we-build-title"
+            index="02"
+            label="What's included"
+            title="The pieces we can put together for you."
+            lead="Every project is shaped around your needs. These are the common building blocks we work with."
+          />
           <div className="service-capabilities">
             {service.capabilities.map((capability) => (
               <article className="service-capability" key={capability.title}>
@@ -248,11 +326,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
         {proofProjects.length > 0 ? (
           <section className="service-section" aria-labelledby="service-proof-title">
-            <div className="eyebrow"><span className="eyebrow-line" /> Proof of work</div>
-            <h2 id="service-proof-title">Projects that show how we work.</h2>
-            <p className="service-section-lead">
-              Real work from our portfolio, with the problem and what we built in response.
-            </p>
+            <SectionIntro
+              id="service-proof-title"
+              index="03"
+              label="Proof of work"
+              title="See how the work comes together."
+              lead="Real projects from our portfolio — the situation, what we built, and the outcome."
+            />
             <div className="service-proof-list">
               {proofProjects.map((project) => {
                 const copy = proofCopy[project.slug];
@@ -278,12 +358,16 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       <h3>{project.title}</h3>
                       <dl>
                         <div>
-                          <dt>Problem</dt>
+                          <dt>The situation</dt>
                           <dd>{copy?.problem ?? project.summary}</dd>
                         </div>
                         <div>
                           <dt>What we did</dt>
                           <dd>{copy?.solution ?? project.summary}</dd>
+                        </div>
+                        <div>
+                          <dt>The result</dt>
+                          <dd>{copy?.result ?? project.summary}</dd>
                         </div>
                       </dl>
                       <Link className="text-link" href={`/work#${project.slug}`}>
@@ -297,11 +381,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </section>
         ) : (
           <section className="service-section" aria-labelledby="service-proof-title">
-            <div className="eyebrow"><span className="eyebrow-line" /> Proof of work</div>
-            <h2 id="service-proof-title">Examples, on request.</h2>
-            <p className="service-section-lead">
-              We have not published a case study for this service yet. Ask us and we will share relevant work and a free quote for your project.
-            </p>
+            <SectionIntro
+              id="service-proof-title"
+              index="03"
+              label="Proof of work"
+              title="Examples, on request."
+              lead="We have not published a case study for this service yet. Ask us and we will share relevant work and a free quote for your project."
+            />
             <div className="service-proof-note">
               <a className="text-link" href={whatsappLink} target="_blank" rel="noopener noreferrer">
                 Ask for examples on WhatsApp <ArrowIcon />
@@ -311,13 +397,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         )}
 
         <section className="service-section" aria-labelledby="service-process-title">
-          <div className="eyebrow"><span className="eyebrow-line" /> How we work</div>
-          <h2 id="service-process-title">Simple from the first message.</h2>
-          <p className="service-section-lead">The same four steps we follow across every project.</p>
+          <SectionIntro
+            id="service-process-title"
+            index="04"
+            label="How we work"
+            title="Clear from the first message."
+            lead="Four simple steps, the same on every project."
+          />
           <div className="service-steps">
             {processSteps.map((step) => (
               <article className="service-step" key={step.number}>
-                <span className="service-step-number">{step.number}</span>
+                <span className="service-step-number">Step {step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </article>
@@ -326,8 +416,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </section>
 
         <section className="service-section" aria-labelledby="service-faq-title">
-          <div className="eyebrow"><span className="eyebrow-line" /> Questions</div>
-          <h2 id="service-faq-title">Good questions, clear answers.</h2>
+          <SectionIntro
+            id="service-faq-title"
+            index="05"
+            label="Questions"
+            title="Good questions, clear answers."
+            lead="Can't find what you need? Ask us directly and we will answer honestly."
+          />
           <div className="service-faqs">
             {service.faqs.map((faq) => (
               <details className="service-faq" key={faq.question}>
@@ -339,7 +434,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </section>
 
         <section className="service-cta-band" aria-labelledby="service-cta-title">
+          <div className="service-cta-bg" aria-hidden="true">
+            <Image
+              src={service.heroImage}
+              alt=""
+              fill
+              sizes="(max-width: 900px) 100vw, 900px"
+              loading="lazy"
+            />
+          </div>
           <div>
+            <span className="service-cta-kicker">Next step</span>
             <h2 id="service-cta-title">Let&rsquo;s talk about your {service.ctaLabel}.</h2>
             <p>Tell us what you need. We will come back with a clear next step and a free quote.</p>
           </div>
@@ -347,7 +452,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <a className="button button-primary service-whatsapp" href={whatsappLink} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon /> Chat on WhatsApp
             </a>
-            <Link className="button service-button-outline" href={bookingUrl}>
+            <Link className="button service-button-outline" href={`${bookingUrl}?service=${service.slug}`}>
               Book a free consultation <ArrowIcon />
             </Link>
           </div>

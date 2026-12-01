@@ -40,7 +40,7 @@ function ProjectReelCard({
       aria-hidden={duplicate || undefined}
     >
       <Image
-        src={project.image}
+        src={project.thumb}
         alt={duplicate ? "" : project.imageAlt}
         fill
         sizes={

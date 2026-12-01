@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { routeState } from "./routeState";
+import { HOME_ROUTES, routeState } from "./routeState";
 
 const REVEAL_SELECTOR = [
   ".section-heading",
@@ -22,6 +22,7 @@ const REVEAL_SELECTOR = [
 const AMBIENT_SELECTOR = [
   // The hero manages its own animation pausing via HeroMotion.
   ".manifesto-section",
+  ".work-section",
   ".services-section",
   ".approach-section",
   ".contact-section",
@@ -36,13 +37,18 @@ const AMBIENT_SELECTOR = [
 
 export default function ScrollReveal() {
   const pathname = usePathname();
+  /* /, /services and /approach all render the same Home surface. Its DOM does
+     not change between them, so the expensive setup below runs only once. */
+  const surface = HOME_ROUTES.includes(pathname) ? "home" : pathname;
 
   useEffect(() => {
     // Runs after child layout effects, so SectionScroll can still read the
     // route we came from while deciding smooth vs instant positioning.
     routeState.previous = routeState.current;
     routeState.current = pathname;
+  }, [pathname]);
 
+  useEffect(() => {
     const root = document.documentElement;
     const navigatorWithMemory = navigator as Navigator & { deviceMemory?: number };
     const cores = navigator.hardwareConcurrency ?? 8;
@@ -106,7 +112,6 @@ export default function ScrollReveal() {
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR),
     );
-    const timers = new Set<ReturnType<typeof setTimeout>>();
 
     targets.forEach((element) => element.classList.add("reveal-pending"));
 
@@ -118,17 +123,8 @@ export default function ScrollReveal() {
           const element = entry.target as HTMLElement;
           // No per-item stagger: images should be visible as soon as they load.
           element.style.setProperty("--reveal-delay", "0ms");
-
-          // Promote to its own layer only while this element is animating.
-          element.style.willChange = "opacity, transform";
           element.classList.add("reveal-in");
           revealObserver.unobserve(element);
-
-          const timer = setTimeout(() => {
-            element.style.willChange = "";
-            timers.delete(timer);
-          }, 1100);
-          timers.add(timer);
         });
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
@@ -142,15 +138,12 @@ export default function ScrollReveal() {
       ambientObserver?.disconnect();
       sections.forEach((section) => section.classList.remove("ambient-paused"));
       revealObserver.disconnect();
-      timers.forEach((timer) => clearTimeout(timer));
-      timers.clear();
       targets.forEach((element) => {
         element.classList.remove("reveal-pending", "reveal-in");
         element.style.removeProperty("--reveal-delay");
-        element.style.willChange = "";
       });
     };
-  }, [pathname]);
+  }, [surface]);
 
   return null;
 }

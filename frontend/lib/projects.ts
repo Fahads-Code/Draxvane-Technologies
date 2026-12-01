@@ -20,6 +20,7 @@ export type Project = {
   overview: string;
   contributions: string[];
   image: string;
+  thumb: string;
   imageAlt: string;
   feedback?: ProjectFeedback[];
   feature?: ProjectFeature;
@@ -41,6 +42,7 @@ export const projects: Project[] = [
       "Responsive build with a UK-focused content layout",
     ],
     image: "/images/projects/real/precog-safety.webp",
+    thumb: "/images/projects/real/precog-safety-thumb.webp",
     imageAlt: "Construction workers at an industrial site for Precog Safety",
     feature: {
       eyebrow: "Inside the build",
@@ -83,6 +85,7 @@ export const projects: Project[] = [
       "Billing, payments and operational reporting",
     ],
     image: "/images/projects/real/luxury-stay.webp",
+    thumb: "/images/projects/real/luxury-stay-thumb.webp",
     imageAlt: "Luxury hotel pool and terrace",
   },
   {
@@ -100,6 +103,7 @@ export const projects: Project[] = [
       "Bill delivery to the customer's number",
     ],
     image: "/images/projects/real/munshi-ai.webp",
+    thumb: "/images/projects/real/munshi-ai-thumb.webp",
     imageAlt: "Retail shop shelves with products on display",
     // Sample feedback copy. Replace these quotes and attributions with approved
     // client wording before publishing the site.
@@ -139,6 +143,7 @@ export const projects: Project[] = [
       "Driver-side trip view and booking history",
     ],
     image: "/images/projects/real/ride-booking.webp",
+    thumb: "/images/projects/real/ride-booking-thumb.webp",
     imageAlt: "Car on a city road for the ride booking app",
   },
   {
@@ -156,6 +161,7 @@ export const projects: Project[] = [
       "Export a ready-to-send summary",
     ],
     image: "/images/projects/real/interview-report.webp",
+    thumb: "/images/projects/real/interview-report-thumb.webp",
     imageAlt: "Team in an interview meeting around a table",
   },
   {
@@ -173,6 +179,7 @@ export const projects: Project[] = [
       "Saved plan that can be updated over time",
     ],
     image: "/images/projects/real/careerpath-v2.webp",
+    thumb: "/images/projects/real/careerpath-v2-thumb.webp",
     imageAlt: "Career planning notes and a laptop on a desk for CareerPath",
   },
   {
@@ -190,6 +197,7 @@ export const projects: Project[] = [
       "Weekly summary of the changes made",
     ],
     image: "/images/projects/real/sustainable-living.webp",
+    thumb: "/images/projects/real/sustainable-living-thumb.webp",
     imageAlt: "Green forest light for the Sustainable Living App",
   },
 ];

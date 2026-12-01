@@ -100,10 +100,10 @@ export default function WorkPage() {
               <div className="case-cover" aria-hidden="true">
                 <div className="case-cover-photo">
                   <Image
-                    src={project.image}
+                    src={project.thumb}
                     alt={project.imageAlt}
                     fill
-                    sizes="(max-width: 700px) 90px, 116px"
+                    sizes="(max-width: 700px) 120px, 210px"
                     loading="lazy"
                   />
                 </div>

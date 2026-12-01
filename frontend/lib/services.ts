@@ -25,7 +25,12 @@ export type ServiceDetail = {
   heroHeadline: string;
   heroSupport: string;
   heroImage: string;
-  heroImageAlt: string;
+  /** One-line description used in navigation menus. */
+  summary: string;
+  /** Situations where this service is the right fit. */
+  idealFor: string[];
+  /** Concrete things the client walks away with. */
+  outcomes: string[];
   capabilities: {
     icon: ServiceIconName;
     title: string;
@@ -37,7 +42,7 @@ export type ServiceDetail = {
 
 /** Live business number used for every WhatsApp link. */
 export const whatsappNumber = "923102435444";
-export const bookingUrl = "/contact";
+export const bookingUrl = "/book";
 
 export function whatsappUrl(serviceName?: string): string {
   const body = serviceName
@@ -109,7 +114,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "When off-the-shelf tools do not fit, we build the platform your team actually needs — from first conversation to launch and beyond.",
     heroImage: "/images/services/custom-software.webp",
-    heroImageAlt: "Developer desk with code on screen representing a custom software project",
     capabilities: [
       { icon: "grid", title: "Web platforms", description: "Browser-based platforms your team can use from anywhere." },
       { icon: "layers", title: "Business management systems", description: "Bring daily work out of scattered spreadsheets and into one system." },
@@ -118,8 +122,20 @@ export const services: ServiceDetail[] = [
       { icon: "grid", title: "Internal tools", description: "Focused tools that remove repetitive steps from your team's day." },
       { icon: "plug", title: "API integrations", description: "Connect the tools you already use so data moves without manual copying." },
     ],
-    caseStudies: ["luxury-stay-hms", "munshi-ai"],
+    caseStudies: ["luxury-stay-hms"],
     faqs: supportFaq("custom software project"),
+    summary: "Platforms, tools and systems built around your workflow",
+    idealFor: [
+      "Your team works around rigid software instead of with it",
+      "Daily work is spread across spreadsheets, chats and separate tools",
+      "You need one system that can grow with your process",
+    ],
+    outcomes: [
+      "A system shaped around how your team actually works",
+      "The tools you already use, connected and in sync",
+      "Clear dashboards in place of manual status updates",
+      "Documentation, handover and support after launch",
+    ],
   },
   {
     slug: "websites-ecommerce",
@@ -136,7 +152,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "From a single landing page to a full online store, we build sites that are simple to navigate, quick to load and straightforward to manage.",
     heroImage: "/images/services/websites-ecommerce.webp",
-    heroImageAlt: "Website design review on a screen for a websites and e-commerce project",
     capabilities: [
       { icon: "grid", title: "Corporate websites", description: "A clear home for your services, expertise and contact details." },
       { icon: "spark", title: "Landing pages", description: "Focused pages built around one offer and one clear next step." },
@@ -147,6 +162,18 @@ export const services: ServiceDetail[] = [
     ],
     caseStudies: ["precog-safety"],
     faqs: supportFaq("website or online store"),
+    summary: "Clear websites and online stores that make buying easy",
+    idealFor: [
+      "Your site does not explain what you do clearly",
+      "Customers struggle to find information or complete a purchase",
+      "You need a site your own team can update without a developer",
+    ],
+    outcomes: [
+      "A fast, easy-to-navigate website or store",
+      "Pages that explain your offer and build trust",
+      "A simple enquiry, booking or checkout journey",
+      "Training and support for day-to-day updates",
+    ],
   },
   {
     slug: "wordpress-shopify",
@@ -163,7 +190,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "We build WordPress websites and Shopify stores around your catalogue and your workflow, so day-to-day changes stay simple and buying stays easy.",
     heroImage: "/images/services/wordpress-shopify.webp",
-    heroImageAlt: "Storefront design on a screen for a WordPress and Shopify project",
     capabilities: [
       { icon: "grid", title: "Custom WordPress themes", description: "Designs built to match your brand and stay consistent across pages." },
       { icon: "layers", title: "WooCommerce stores", description: "Product, cart and checkout flows set up for straightforward selling." },
@@ -172,8 +198,20 @@ export const services: ServiceDetail[] = [
       { icon: "plug", title: "Payments and shipping", description: "Payment methods and delivery rules connected to your store." },
       { icon: "flow", title: "Store migration", description: "Move products and content across with less disruption to your customers." },
     ],
-    caseStudies: ["precog-safety"],
+    caseStudies: [],
     faqs: supportFaq("WordPress or Shopify project"),
+    summary: "WordPress sites and Shopify stores that are easy to run",
+    idealFor: [
+      "Your current site is slow, dated or hard to edit",
+      "Your catalogue has outgrown a simple template",
+      "You want to sell online without a complex setup",
+    ],
+    outcomes: [
+      "A WordPress site or Shopify store built around your brand",
+      "Product, cart and checkout flows that are simple to use",
+      "Payments and shipping connected from day one",
+      "A team that can add products and content with confidence",
+    ],
   },
   {
     slug: "mobile-apps",
@@ -190,7 +228,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "We shape mobile products around real tasks — clear screens, smooth flows and releases that keep getting better after launch.",
     heroImage: "/images/services/mobile-apps.webp",
-    heroImageAlt: "Mobile app screens shown on a phone for an app development project",
     capabilities: [
       { icon: "grid", title: "iOS applications", description: "Native-feeling experiences shaped around iOS conventions." },
       { icon: "grid", title: "Android applications", description: "Apps built for Android devices and the way people use them." },
@@ -201,6 +238,18 @@ export const services: ServiceDetail[] = [
     ],
     caseStudies: ["ride-booking", "sustainable-living-app", "munshi-ai"],
     faqs: supportFaq("mobile app"),
+    summary: "Useful iOS and Android apps people keep using",
+    idealFor: [
+      "You have an idea that needs a focused first release",
+      "A manual process needs to work in the field or on the move",
+      "Your current app is hard to use or expensive to maintain",
+    ],
+    outcomes: [
+      "A clear app people can use without instruction",
+      "A first release built around the most important tasks",
+      "Smooth flows designed for iOS and Android",
+      "Updates and support after launch",
+    ],
   },
   {
     slug: "game-development",
@@ -217,7 +266,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "We help turn a concept into something people can play, with the right mix of design, development, art and production support.",
     heroImage: "/images/services/game-development.webp",
-    heroImageAlt: "Game controller and screen representing a game development project",
     capabilities: [
       { icon: "grid", title: "2D and 3D games", description: "Games built for the style and scale of your idea." },
       { icon: "grid", title: "Mobile games", description: "Play experiences shaped for touch screens and short sessions." },
@@ -228,6 +276,18 @@ export const services: ServiceDetail[] = [
     ],
     caseStudies: [],
     faqs: supportFaq("game project"),
+    summary: "Playable 2D and 3D games, carefully built",
+    idealFor: [
+      "You have a game idea but no playable build yet",
+      "You need design, art and development in one place",
+      "You want to test an idea before a full production build",
+    ],
+    outcomes: [
+      "A playable prototype you can put in people's hands",
+      "Consistent art and interface for your game world",
+      "A clear path from first build to release",
+      "Production support when the scope grows",
+    ],
   },
   {
     slug: "graphic-design",
@@ -244,7 +304,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "From the first logo to the last campaign asset, we build a visual language your team can use with confidence.",
     heroImage: "/images/services/graphic-design.webp",
-    heroImageAlt: "Branding and graphic design workspace with printed samples",
     capabilities: [
       { icon: "spark", title: "Logo and identity", description: "A recognisable mark and the thinking behind it." },
       { icon: "file", title: "Brand guidelines", description: "Rules for colour, type and usage that keep work consistent." },
@@ -253,8 +312,20 @@ export const services: ServiceDetail[] = [
       { icon: "grid", title: "Packaging design", description: "Packaging that works on the shelf and in the hand." },
       { icon: "chat", title: "Presentation design", description: "Decks that make your story easy to follow." },
     ],
-    caseStudies: ["precog-safety"],
+    caseStudies: [],
     faqs: supportFaq("branding or design project"),
+    summary: "One clear look, everywhere your brand appears",
+    idealFor: [
+      "Your brand looks different on every channel",
+      "You are launching or refreshing your identity",
+      "Your team needs assets it can use without guesswork",
+    ],
+    outcomes: [
+      "A recognisable identity with clear usage rules",
+      "Templates for social, marketing and presentations",
+      "Assets that stay consistent as your business grows",
+      "Guidelines your whole team can follow",
+    ],
   },
   {
     slug: "ai-automation",
@@ -271,7 +342,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "We connect the tools you already use and apply AI where it genuinely helps — so routine steps happen in the background and people focus on the work that matters.",
     heroImage: "/images/services/ai-automation.webp",
-    heroImageAlt: "Analytics and automation dashboard on a screen for an AI automation project",
     capabilities: [
       { icon: "spark", title: "AI agents", description: "Help with defined tasks using your own information and rules." },
       { icon: "flow", title: "Workflow automation", description: "Connect steps across tools so work moves without manual hand-offs." },
@@ -282,6 +352,18 @@ export const services: ServiceDetail[] = [
     ],
     caseStudies: ["munshi-ai", "ai-interview-report-generator"],
     faqs: supportFaq("AI or automation project"),
+    summary: "Practical AI and automation that reduce repeat work",
+    idealFor: [
+      "Your team repeats the same steps across different tools",
+      "Useful information is trapped in documents and inboxes",
+      "You want AI applied to a real task, not a trend",
+    ],
+    outcomes: [
+      "Workflows that move without manual hand-offs",
+      "An assistant or chatbot shaped around your own information",
+      "Documents turned into structured, usable records",
+      "Integrations that keep your systems in sync",
+    ],
   },
   {
     slug: "ai-media",
@@ -298,7 +380,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "We create AI-assisted images and short videos for products, posts and campaigns, then refine each one so it fits your brand.",
     heroImage: "/images/services/ai-media.webp",
-    heroImageAlt: "Digital image and video editing workspace for AI media production",
     capabilities: [
       { icon: "spark", title: "AI product photos", description: "Product visuals ready for listings, posts and pages." },
       { icon: "grid", title: "Campaign and social visuals", description: "Images shaped for the channel they will appear on." },
@@ -309,6 +390,18 @@ export const services: ServiceDetail[] = [
     ],
     caseStudies: [],
     faqs: supportFaq("AI image or video project"),
+    summary: "Fast AI visuals, edited until they fit your brand",
+    idealFor: [
+      "You need fresh visuals without a full production shoot",
+      "Product images or campaign assets are holding you back",
+      "You want a repeatable look across all your content",
+    ],
+    outcomes: [
+      "Images and short videos ready for your channels",
+      "A look your audience recognises as yours",
+      "Scripts and storyboards before production begins",
+      "Final files cropped, edited and sized for publishing",
+    ],
   },
   {
     slug: "data-operations",
@@ -325,7 +418,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "We take care of the entries, cleanups and uploads that slow your team down, with checks that keep your records reliable.",
     heroImage: "/images/services/data-operations.webp",
-    heroImageAlt: "Spreadsheet and data records on a screen for a digital operations project",
     capabilities: [
       { icon: "file", title: "Data entry", description: "Records added accurately and in the format you use." },
       { icon: "spark", title: "Data cleanup", description: "Duplicates and gaps found and corrected before they cause problems." },
@@ -334,8 +426,20 @@ export const services: ServiceDetail[] = [
       { icon: "plug", title: "CRM data support", description: "Customer records kept consistent across your tools." },
       { icon: "flow", title: "Reporting and validation", description: "Regular checks and simple reports you can act on." },
     ],
-    caseStudies: ["munshi-ai"],
+    caseStudies: [],
     faqs: supportFaq("data operations project"),
+    summary: "Accurate support for detail-heavy digital work",
+    idealFor: [
+      "Records and spreadsheets have got out of hand",
+      "Product uploads or data cleanups keep getting delayed",
+      "You need reliable information without adding headcount",
+    ],
+    outcomes: [
+      "Entries added accurately in the format you use",
+      "Clean, organised records you can rely on",
+      "Catalogues and customer data kept up to date",
+      "Regular checks and simple reports you can act on",
+    ],
   },
   {
     slug: "digital-marketing",
@@ -352,7 +456,6 @@ export const services: ServiceDetail[] = [
     heroSupport:
       "We help you explain what you do in words and visuals your audience understands, then keep it moving across the channels that matter.",
     heroImage: "/images/services/digital-marketing.webp",
-    heroImageAlt: "Content calendar and marketing assets on a screen for a digital campaign",
     capabilities: [
       { icon: "file", title: "SEO content", description: "Pages and articles written around what people actually search for." },
       { icon: "grid", title: "Social media content", description: "Posts and assets that fit each platform and your voice." },
@@ -361,8 +464,20 @@ export const services: ServiceDetail[] = [
       { icon: "spark", title: "Ad creative", description: "Visuals and copy shaped for the space they will run in." },
       { icon: "layers", title: "Performance reporting", description: "Simple views of what worked and what to change next." },
     ],
-    caseStudies: ["precog-safety"],
+    caseStudies: [],
     faqs: supportFaq("content or digital marketing project"),
+    summary: "Consistent content that reaches the right people",
+    idealFor: [
+      "You know what you do but struggle to explain it",
+      "Your content is inconsistent or stops and starts",
+      "You need a plan for what goes out and why",
+    ],
+    outcomes: [
+      "Content written around what your audience looks for",
+      "Posts and assets shaped for each channel",
+      "A clear campaign plan and schedule",
+      "Simple reporting on what worked and what to change",
+    ],
   },
 ];
 

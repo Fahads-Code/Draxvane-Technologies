@@ -15,7 +15,7 @@ type Service = {
 const services: Service[] = [
   {
     number: "01",
-    image: "/images/services/custom-software.webp",
+    image: "/images/services/thumbs/custom-software.webp",
     title: "Custom software",
     description:
       "Purpose-built platforms and tools that fit the way your business works, from first concept to launch.",
@@ -30,7 +30,7 @@ const services: Service[] = [
   },
   {
     number: "02",
-    image: "/images/services/websites-ecommerce.webp",
+    image: "/images/services/thumbs/websites-ecommerce.webp",
     title: "Websites & e-commerce",
     description:
       "High-performing websites and online stores that make your brand clear and buying easy.",
@@ -45,7 +45,7 @@ const services: Service[] = [
   },
   {
     number: "03",
-    image: "/images/services/wordpress-shopify.webp",
+    image: "/images/services/thumbs/wordpress-shopify.webp",
     title: "WordPress & Shopify",
     description:
       "Custom WordPress websites and Shopify stores, set up to showcase your brand and make online selling simple.",
@@ -60,7 +60,7 @@ const services: Service[] = [
   },
   {
     number: "04",
-    image: "/images/services/mobile-apps.webp",
+    image: "/images/services/thumbs/mobile-apps.webp",
     title: "Mobile apps",
     description:
       "Useful, intuitive apps for iOS and Android, from early prototype through ongoing improvements.",
@@ -75,7 +75,7 @@ const services: Service[] = [
   },
   {
     number: "05",
-    image: "/images/services/game-development.webp",
+    image: "/images/services/thumbs/game-development.webp",
     title: "Game development",
     description:
       "Playable experiences brought to life through game design, development, art, and production support.",
@@ -90,7 +90,7 @@ const services: Service[] = [
   },
   {
     number: "06",
-    image: "/images/services/graphic-design.webp",
+    image: "/images/services/thumbs/graphic-design.webp",
     title: "Graphic design & branding",
     description:
       "Distinctive visual identities and polished creative assets for your brand, product, and campaigns.",
@@ -105,7 +105,7 @@ const services: Service[] = [
   },
   {
     number: "07",
-    image: "/images/services/ai-automation.webp",
+    image: "/images/services/thumbs/ai-automation.webp",
     title: "AI & automation",
     description:
       "Connect your tools and simplify repeatable work with practical AI and workflow automation.",
@@ -121,7 +121,7 @@ const services: Service[] = [
   },
   {
     number: "08",
-    image: "/images/services/ai-media.webp",
+    image: "/images/services/thumbs/ai-media.webp",
     title: "AI pictures & videos",
     description:
       "AI-made images and short videos for products, posts, and campaigns. We shape each one to fit your brand, then edit it until it looks right.",
@@ -137,7 +137,7 @@ const services: Service[] = [
   },
   {
     number: "09",
-    image: "/images/services/data-operations.webp",
+    image: "/images/services/thumbs/data-operations.webp",
     title: "Data entry & digital operations",
     description:
       "Accurate, organized support for the detail-heavy work that keeps your digital business moving.",
@@ -152,7 +152,7 @@ const services: Service[] = [
   },
   {
     number: "10",
-    image: "/images/services/digital-marketing.webp",
+    image: "/images/services/thumbs/digital-marketing.webp",
     title: "Content & digital marketing",
     description:
       "Consistent digital content and campaign support that helps your business reach the right people.",

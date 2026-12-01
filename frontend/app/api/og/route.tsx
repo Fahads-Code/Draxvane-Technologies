@@ -33,8 +33,8 @@ export async function GET(request: Request) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          color: "#f4f8ff",
-          background: "linear-gradient(135deg, #07142b 0%, #0b1b33 55%, #091731 100%)",
+          color: "#F4F7FE",
+          background: "linear-gradient(135deg, #06152E 0%, #0A1F3C 55%, #081329 100%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -46,7 +46,7 @@ export async function GET(request: Request) {
             width: 620,
             height: 620,
             borderRadius: 310,
-            background: "radial-gradient(circle, rgba(37, 99, 235, 0.55) 0%, rgba(37, 99, 235, 0) 70%)",
+            background: "radial-gradient(circle, rgba(11, 45, 107, 0.55) 0%, rgba(11, 45, 107, 0) 70%)",
           }}
         />
         <div
@@ -57,7 +57,7 @@ export async function GET(request: Request) {
             width: 620,
             height: 620,
             borderRadius: 310,
-            background: "radial-gradient(circle, rgba(124, 58, 237, 0.4) 0%, rgba(124, 58, 237, 0) 70%)",
+            background: "radial-gradient(circle, rgba(55, 48, 163, 0.4) 0%, rgba(55, 48, 163, 0) 70%)",
           }}
         />
 
@@ -70,7 +70,7 @@ export async function GET(request: Request) {
               width: 62,
               height: 62,
               borderRadius: 16,
-              background: "linear-gradient(140deg, #2563eb 0%, #7c3aed 100%)",
+              background: "linear-gradient(140deg, #0B2D6B 0%, #1D4ED8 100%)",
               fontSize: 34,
               fontWeight: 700,
             }}
@@ -84,7 +84,7 @@ export async function GET(request: Request) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ fontSize: 24, color: "#93c5fd", letterSpacing: 1 }}>{kicker}</div>
+          <div style={{ fontSize: 24, color: "#A5B4FC", letterSpacing: 1 }}>{kicker}</div>
           <div
             style={{
               display: "flex",
@@ -100,7 +100,7 @@ export async function GET(request: Request) {
             <span
               style={{
                 fontSize: sublineSize,
-                background: "linear-gradient(90deg, #60a5fa 0%, #a78bfa 100%)",
+                background: "linear-gradient(90deg, #93B4FF 0%, #1D4ED8 100%)",
                 backgroundClip: "text",
                 color: "transparent",
               }}
@@ -118,7 +118,7 @@ export async function GET(request: Request) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(191, 210, 240, 0.2)",
+            borderTop: "1px solid rgba(196, 208, 232, 0.2)",
             paddingTop: 24,
             fontSize: 20,
             color: "#b4c3dc",

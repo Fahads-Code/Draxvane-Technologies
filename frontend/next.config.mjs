@@ -9,13 +9,13 @@ const nextConfig = {
   async headers() {
     return [
       {
-        // Serve cached images instantly on repeat visits, then refresh in the
-        // background so a replaced file still goes live without a long wait.
+        // Keep WebPs fresh in the browser cache for a day (no repeat network
+        // round-trip), then refresh in the background when a file is replaced.
         source: "/:path*.webp",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=0, stale-while-revalidate=86400",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
       },

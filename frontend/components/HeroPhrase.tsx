@@ -65,22 +65,16 @@ export default function HeroPhrase() {
     () => false,
   );
   const indexRef = useRef(0);
+  const previousIndexRef = useRef(0);
+  const visibleRef = useRef(true);
   const phraseRef = useRef<HTMLSpanElement>(null);
-  const sizerRef = useRef<HTMLSpanElement>(null);
+  const lineRef = useRef<HTMLElement | null>(null);
   const measureRef = useRef<HTMLSpanElement>(null);
   const widthsRef = useRef<number[]>([]);
   const readyRef = useRef(false);
 
-  /* The in-flow sizer renders the current word, so the server-rendered line is
-     already centred with the correct width. Hidden copies provide the widths
-     we ease to on later rolls. */
-  const applyWidth = useCallback((index: number) => {
-    const phrase = phraseRef.current;
-    const widths = widthsRef.current;
-    if (!phrase || !widths.length) return;
-    phrase.style.width = `${widths[index] ?? widths[0]}px`;
-  }, []);
-
+  /* Measure the hidden copies once per font load / breakpoint instead of
+     touching layout on every frame. */
   const measure = useCallback(() => {
     const nodes = measureRef.current?.children;
     if (!nodes?.length) return;
@@ -89,52 +83,119 @@ export default function HeroPhrase() {
     );
   }, []);
 
+  /* The box width changes instantly. Visually the line still eases into place
+     because the parent line is translated by half the width difference — an
+     identical result to a width transition, but composited by the GPU. */
+  const setPhraseWidth = useCallback((index: number) => {
+    const phrase = phraseRef.current;
+    const widths = widthsRef.current;
+    if (!phrase || !widths.length) return;
+    phrase.style.width = `${widths[index] ?? widths[0]}px`;
+  }, []);
+
+  const resetLine = useCallback(() => {
+    const line = lineRef.current;
+    if (!line) return;
+    line.style.transition = "none";
+    line.style.transform = "";
+  }, []);
+
+  const rollLine = useCallback((delta: number) => {
+    const line = lineRef.current;
+    if (!line || !delta) return;
+    line.style.transition = "none";
+    line.style.transform = `translate3d(${delta / 2}px, 0, 0)`;
+    // One forced read arms the transition; the animation itself is a pure
+    // transform so it never triggers layout again.
+    void line.offsetWidth;
+    line.style.transition = `transform ${ROLL_MS}ms ${EASE}`;
+    line.style.transform = "translate3d(0, 0, 0)";
+  }, []);
+
   useIsomorphicLayoutEffect(() => {
     const phrase = phraseRef.current;
     if (!phrase) return;
+    lineRef.current = phrase.parentElement as HTMLElement | null;
 
     measure();
     if (document.fonts?.status !== "loaded") {
       document.fonts?.ready.then(() => {
         measure();
-        if (readyRef.current) applyWidth(indexRef.current);
+        if (readyRef.current) setPhraseWidth(indexRef.current);
       });
     }
 
-    /* Arm the width transition only after the first paint. The first word
-       keeps its natural width, so there is no first-load jump. */
+    /* Arm the motion only after the first paint. The first word keeps its
+       natural width, so there is no first-load jump. */
     const frame = requestAnimationFrame(() => {
       readyRef.current = true;
     });
 
+    let resizeFrame = 0;
     const onResize = () => {
-      measure();
-      if (readyRef.current) applyWidth(indexRef.current);
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        measure();
+        if (readyRef.current) {
+          resetLine();
+          setPhraseWidth(indexRef.current);
+        }
+      });
     };
     window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(resizeFrame);
       window.removeEventListener("resize", onResize);
       readyRef.current = false;
       phrase.style.removeProperty("width");
+      resetLine();
+      lineRef.current = null;
     };
-  }, [applyWidth, measure, mounted]);
+  }, [measure, resetLine, setPhraseWidth, mounted]);
 
-  /* On each roll the box eases to the new word's width; the centred line
-     follows it smoothly instead of being pushed off centre. */
   useIsomorphicLayoutEffect(() => {
-    if (readyRef.current) applyWidth(phraseIndex);
-  }, [phraseIndex, applyWidth]);
+    if (!readyRef.current || phraseIndex === previousIndexRef.current) return;
+    const previous = previousIndexRef.current;
+    previousIndexRef.current = phraseIndex;
+
+    const widths = widthsRef.current;
+    if (!widths.length) return;
+
+    const nextWidth = widths[phraseIndex] ?? widths[0];
+    const previousWidth = widths[previous] ?? widths[0];
+    setPhraseWidth(phraseIndex);
+    rollLine(nextWidth - previousWidth);
+  }, [phraseIndex, rollLine, setPhraseWidth]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    /* No word swaps while the hero is offscreen or the tab is hidden — nobody
+       sees them, and the React re-renders used to cost real CPU on phones. */
+    const hero = document.getElementById("home");
+    let observer: IntersectionObserver | undefined;
+    if (hero && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          visibleRef.current = entry.isIntersecting;
+        },
+        { threshold: 0 },
+      );
+      observer.observe(hero);
+    }
 
     let changeTimer: ReturnType<typeof setTimeout>;
     let clearTimer: ReturnType<typeof setTimeout>;
 
     const scheduleChange = () => {
       changeTimer = setTimeout(() => {
+        if (!visibleRef.current || document.hidden) {
+          scheduleChange();
+          return;
+        }
+
         const next = (indexRef.current + 1) % rotatingPhrases.length;
         setLeavingIndex(indexRef.current);
         indexRef.current = next;
@@ -150,6 +211,7 @@ export default function HeroPhrase() {
     return () => {
       clearTimeout(changeTimer);
       clearTimeout(clearTimer);
+      observer?.disconnect();
     };
   }, []);
 
@@ -161,7 +223,6 @@ export default function HeroPhrase() {
       <span
         className={`headline-accent phrase-sizer${mounted ? " phrase-sizer-hidden" : ""}`}
         aria-hidden={mounted}
-        ref={sizerRef}
       >
         <PhraseText phrase={rotatingPhrases[phraseIndex]} />
       </span>

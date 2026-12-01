@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import HeaderNavigation from "../components/HeaderNavigation";
-import HeroMotion from "../components/HeroMotion";
 import HeroPhrase from "../components/HeroPhrase";
 import SectionScroll from "../components/SectionScroll";
 import ServicesGrid from "../components/ServicesGrid";
@@ -12,21 +11,25 @@ import SiteFooter from "../components/SiteFooter";
 const steps = [
   {
     number: "01",
+    image: "/images/approach/listen.webp",
     title: "Tell us what you need",
     description: "We listen, ask the right questions, and agree on what a good result looks like.",
   },
   {
     number: "02",
+    image: "/images/approach/plan.webp",
     title: "Shape the right plan",
     description: "We match the scope to the right specialists, priorities, and budget.",
   },
   {
     number: "03",
+    image: "/images/approach/build.webp",
     title: "Do the work",
     description: "Our team creates, builds, organizes, and checks every deliverable with care.",
   },
   {
     number: "04",
+    image: "/images/approach/support.webp",
     title: "Keep things moving",
     description: "Get clear handover and ongoing support as your needs grow or change.",
   },
@@ -69,7 +72,6 @@ export default function Home({ initialSection }: { initialSection?: string }) {
       </header>
 
       <section className="hero section-shell" id="home">
-        <HeroMotion />
         <div className="hero-copy">
           <div className="hero-kicker"><span />Tell us what you need. Everything you need is right here.</div>
           <h1>
@@ -106,21 +108,45 @@ export default function Home({ initialSection }: { initialSection?: string }) {
 
       <section className="manifesto-section" id="about">
         <div className="manifesto-inner section-shell">
-          <div className="eyebrow"><span className="eyebrow-line" /> A partner for the whole picture</div>
-          <p className="manifesto">
-            From first idea
-            <br />
-            <span>to the details that get it done.</span>
-          </p>
-          <div className="manifesto-bottom">
-            <p>
-              Software, visual design, games, and digital operations all have a
-              place on the same team. Work with one point of contact and a clear
-              plan, whatever the task.
+          <div className="manifesto-copy">
+            <div className="eyebrow"><span className="eyebrow-line" /> A partner for the whole picture</div>
+            <p className="manifesto">
+              From first idea
+              <br />
+              <span>to the details that get it done.</span>
             </p>
-            <Link className="text-link" href="/approach" scroll={false}>
-              How we work <ArrowIcon />
-            </Link>
+            <div className="manifesto-bottom">
+              <p>
+                Software, visual design, games, and digital operations all have a
+                place on the same team. Work with one point of contact and a clear
+                plan, whatever the task.
+              </p>
+              <Link className="text-link" href="/approach" scroll={false}>
+                How we work <ArrowIcon />
+              </Link>
+            </div>
+          </div>
+          <div className="manifesto-visual" aria-hidden="true">
+            <figure className="manifesto-photo manifesto-photo-primary">
+              <Image
+                src="/images/home/manifesto-design.webp"
+                alt=""
+                fill
+                sizes="(max-width: 900px) 90vw, 42vw"
+                loading="lazy"
+              />
+              <span>Design</span>
+            </figure>
+            <figure className="manifesto-photo manifesto-photo-secondary">
+              <Image
+                src="/images/home/manifesto-code.webp"
+                alt=""
+                fill
+                sizes="(max-width: 900px) 45vw, 20vw"
+                loading="lazy"
+              />
+              <span>Build</span>
+            </figure>
           </div>
         </div>
       </section>
@@ -138,6 +164,15 @@ export default function Home({ initialSection }: { initialSection?: string }) {
         <div className="steps-grid">
           {steps.map((step) => (
             <article className="step-card" key={step.number}>
+              <span className="step-media" aria-hidden="true">
+                <Image
+                  src={step.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 700px) 44vw, (max-width: 1100px) 22vw, 280px"
+                  loading="lazy"
+                />
+              </span>
               <span className="step-number">{step.number}</span>
               <span className="step-line" />
               <h3>{step.title}</h3>
