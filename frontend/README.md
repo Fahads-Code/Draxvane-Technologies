@@ -54,6 +54,21 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Performance and SEO notes
+
+- The home hero uses two re-encoded MP4s instead of the original 1080p file:
+  `hero-background-540p.mp4` for small screens and `hero-background-720p.mp4`
+  for everything else. The original stays in `public/` as a fallback. If the
+  hero footage is replaced, regenerate both files and the poster with the same
+  versioned filenames so the long-lived cache headers stay correct.
+- Header logos use `images/draxvane-logo-header.webp` (420px wide). The full
+  1600px logo is kept for schema/social use only.
+- Static assets get cache headers in `next.config.mjs`; security headers are
+  applied to every route. Do not remove these without measuring a regression.
+- SEO metadata is centralised in `app/seo.ts` and `app/structured-data.ts`.
+  `app/robots.ts` and `app/sitemap.ts` are generated from the same site URL and
+  service list, so new pages should be added there as well.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

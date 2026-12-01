@@ -132,6 +132,11 @@ export async function GET(request: Request) {
     {
       width: 1200,
       height: 630,
+      // The image is deterministic for a given query string, so scrapers and
+      // CDNs can reuse it instead of rendering the same card on every request.
+      headers: {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400",
+      },
     },
   );
 }

@@ -11,7 +11,7 @@ export default function ContactPage() {
         <Link className="brand" href="/" aria-label="Draxvane Technologies home">
           <span className="brand-mark">
             <Image
-              src="/draxvane-logo.webp"
+              src="/images/draxvane-logo-header.webp"
               alt="Draxvane Technologies"
               width={2090}
               height={375}

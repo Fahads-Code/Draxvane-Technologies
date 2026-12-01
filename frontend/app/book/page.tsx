@@ -43,7 +43,7 @@ export default async function BookPage({ searchParams }: BookPageProps) {
         <Link className="brand" href="/" aria-label="Draxvane Technologies home">
           <span className="brand-mark">
             <Image
-              src="/draxvane-logo.webp"
+              src="/images/draxvane-logo-header.webp"
               alt="Draxvane Technologies"
               width={2090}
               height={375}

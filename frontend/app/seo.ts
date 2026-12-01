@@ -19,6 +19,8 @@ type PageSeo = {
   title?: string;
   description?: string;
   path?: string;
+  /** Open Graph type; collection and profile pages can override `website`. */
+  ogType?: "website" | "article";
   /** Copy printed on the generated share card. */
   ogTitle?: string;
   ogSubtitle?: string;
@@ -29,6 +31,7 @@ export function createMetadata({
   title = defaultTitle,
   description = defaultDescription,
   path = "/",
+  ogType = "website",
   ogTitle = "One Agency.",
   ogSubtitle = "Every digital need.",
   ogKicker = "YOUR ALL-IN-ONE DIGITAL TEAM",
@@ -45,6 +48,13 @@ export function createMetadata({
     metadataBase: new URL(siteUrl),
     title,
     description,
+    applicationName: siteName,
+    category: "Digital agency",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    },
     alternates: { canonical: pageUrl },
     /* Google reads the favicon from the home page's <link rel="icon"> tags.
        Declare every variant explicitly so it always picks the Draxvane mark,
@@ -58,7 +68,7 @@ export function createMetadata({
       apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
     },
     openGraph: {
-      type: "website",
+      type: ogType,
       locale: "en_US",
       siteName,
       url: pageUrl,

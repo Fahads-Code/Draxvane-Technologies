@@ -57,7 +57,7 @@ export default function Home({ initialSection }: { initialSection?: string }) {
         <Link className="brand" href="/" aria-label="Draxvane Technologies home">
           <span className="brand-mark">
             <Image
-              src="/draxvane-logo.webp"
+              src="/images/draxvane-logo-header.webp"
               alt="Draxvane Technologies"
               width={2090}
               height={375}
@@ -79,8 +79,18 @@ export default function Home({ initialSection }: { initialSection?: string }) {
           loop
           playsInline
           preload="auto"
+          poster="/videos/hero-background-poster.webp"
           aria-hidden="true"
         >
+          {/* Two smaller encodes replace the 3.6 MB original: phones get the
+              540p file (~0.9 MB), desktop the 720p file (~1.6 MB). The original
+              stays as a fallback for browsers that skip the media attribute. */}
+          <source
+            media="(max-width: 700px)"
+            src="/videos/hero-background-540p.mp4"
+            type="video/mp4"
+          />
+          <source src="/videos/hero-background-720p.mp4" type="video/mp4" />
           <source src="/Hero_Section_bg_draxvane.mp4" type="video/mp4" />
         </video>
         <div className="hero-bg-overlay" aria-hidden="true" />

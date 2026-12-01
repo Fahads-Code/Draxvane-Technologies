@@ -15,7 +15,7 @@ import {
   type ServiceIconName,
 } from "../../../lib/services";
 import { createMetadata } from "../../seo";
-import { pageSchema } from "../../structured-data";
+import { faqSchema, pageSchema, serviceSchema } from "../../structured-data";
 import "./service-page.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -215,6 +215,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           path: `/services/${slug}`,
           name: service.title,
           description: service.description,
+          extra: [
+            serviceSchema({
+              slug,
+              title: service.title,
+              description: service.description,
+              heroImage: service.heroImage,
+            }),
+            faqSchema(`/services/${slug}`, service.faqs),
+          ].filter(Boolean),
         })}
       />
 
@@ -222,7 +231,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         <Link className="brand" href="/" aria-label="Draxvane Technologies home">
           <span className="brand-mark">
             <Image
-              src="/draxvane-logo.webp"
+              src="/images/draxvane-logo-header.webp"
               alt="Draxvane Technologies"
               width={2090}
               height={375}

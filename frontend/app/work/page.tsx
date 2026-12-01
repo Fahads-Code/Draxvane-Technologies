@@ -6,7 +6,7 @@ import JsonLd from "../../components/JsonLd";
 import SiteFooter from "../../components/SiteFooter";
 import { projects } from "../../lib/projects";
 import { createMetadata } from "../seo";
-import { pageSchema } from "../structured-data";
+import { pageSchema, projectListSchema } from "../structured-data";
 
 const workDescription =
   "Selected projects by Draxvane Technologies, from a UK safety consultancy platform and hotel management software to ride booking, AI tools and everyday apps.";
@@ -37,6 +37,7 @@ export default function WorkPage() {
           name: "Our Work",
           description: workDescription,
           type: "CollectionPage",
+          extra: projectListSchema("/work", projects),
         })}
       />
       <main className="work-page">
@@ -44,7 +45,7 @@ export default function WorkPage() {
           <Link className="brand" href="/" aria-label="Draxvane Technologies home">
             <span className="brand-mark">
               <Image
-                src="/draxvane-logo.webp"
+                src="/images/draxvane-logo-header.webp"
                 alt="Draxvane Technologies"
                 width={2090}
                 height={375}

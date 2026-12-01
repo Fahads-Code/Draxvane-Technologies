@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { socialProfiles } from "../lib/social";
 
-const socialLinks = [
-  { name: "Facebook", href: "https://www.facebook.com/people/Draxvane-Technologies/61596617620192/", icon: FacebookIcon },
-  { name: "LinkedIn", href: "https://www.linkedin.com/company/draxvane", icon: LinkedInIcon },
-  { name: "Instagram", href: "https://www.instagram.com/draxvanetech/", icon: InstagramIcon },
-];
+const socialIcons = {
+  Facebook: FacebookIcon,
+  LinkedIn: LinkedInIcon,
+  Instagram: InstagramIcon,
+};
 
 function FacebookIcon() {
   return (
@@ -41,7 +42,7 @@ export default function SiteFooter() {
           <Link className="brand footer-brand" href="/" aria-label="Draxvane Technologies home">
             <span className="brand-mark">
               <Image
-                src="/draxvane-logo.webp"
+                src="/images/draxvane-logo-header.webp"
                 alt="Draxvane Technologies"
                 width={2090}
                 height={375}
@@ -54,20 +55,23 @@ export default function SiteFooter() {
         </div>
 
         <div className="footer-social" aria-label="Social media links">
-          {socialLinks.map(({ name, href, icon: Icon }) => (
-            <a
-              className="footer-social-link"
-              data-network={name.toLowerCase()}
-              href={href}
-              key={name}
-              aria-label={name}
-              title={name}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon />
-            </a>
-          ))}
+          {socialProfiles.map(({ name, url }) => {
+            const Icon = socialIcons[name];
+            return (
+              <a
+                className="footer-social-link"
+                data-network={name.toLowerCase()}
+                href={url}
+                key={name}
+                aria-label={name}
+                title={name}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon />
+              </a>
+            );
+          })}
         </div>
       </div>
 

@@ -1,16 +1,34 @@
+import { socialProfiles } from "../lib/social";
 import { defaultDescription, siteName, siteUrl } from "./seo";
 
-const organization = {
+type Schema = Record<string, unknown>;
+
+const organization: Schema = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
   name: siteName,
   url: siteUrl,
-  logo: `${siteUrl}/draxvane-logo.webp`,
+  logo: {
+    "@type": "ImageObject",
+    "@id": `${siteUrl}/#logo`,
+    url: `${siteUrl}/draxvane-logo.webp`,
+    width: 1600,
+    height: 287,
+  },
   email: "hello@draxvane.com",
   description: defaultDescription,
+  sameAs: socialProfiles.map((profile) => profile.url),
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: "hello@draxvane.com",
+      availableLanguage: ["English", "Urdu"],
+    },
+  ],
 };
 
-const website = {
+const website: Schema = {
   "@type": "WebSite",
   "@id": `${siteUrl}/#website`,
   url: siteUrl,
@@ -30,6 +48,8 @@ type PageSchema = {
   description: string;
   type?: string;
   contactEmail?: string;
+  /** Extra nodes (Service, FAQPage, ItemList...) merged into the page graph. */
+  extra?: Schema | (Schema | null)[];
 };
 
 export function pageSchema({
@@ -38,9 +58,10 @@ export function pageSchema({
   description,
   type = "WebPage",
   contactEmail,
+  extra,
 }: PageSchema) {
   const url = new URL(path, siteUrl).toString();
-  const graph: Record<string, unknown>[] = [
+  const graph: Schema[] = [
     {
       "@type": type,
       "@id": `${url}#webpage`,
@@ -70,5 +91,87 @@ export function pageSchema({
     });
   }
 
+  if (extra) {
+    const extras = (Array.isArray(extra) ? extra : [extra]).filter(
+      (node): node is Schema => Boolean(node),
+    );
+    graph.push(...extras);
+  }
+
   return { "@context": "https://schema.org", "@graph": graph };
+}
+
+type ServiceSchemaInput = {
+  slug: string;
+  title: string;
+  description: string;
+  heroImage: string;
+};
+
+export function serviceSchema({
+  slug,
+  title,
+  description,
+  heroImage,
+}: ServiceSchemaInput): Schema {
+  const url = new URL(`/services/${slug}`, siteUrl).toString();
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: title,
+    description,
+    url,
+    image: new URL(heroImage, siteUrl).toString(),
+    provider: { "@id": `${siteUrl}/#organization` },
+  };
+}
+
+export function faqSchema(
+  path: string,
+  faqs: { question: string; answer: string }[],
+): Schema | null {
+  if (!faqs.length) return null;
+  const url = new URL(path, siteUrl).toString();
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
+type ProjectSchemaInput = {
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  thumb: string;
+};
+
+export function projectListSchema(
+  path: string,
+  projects: ProjectSchemaInput[],
+): Schema {
+  const url = new URL(path, siteUrl).toString();
+  return {
+    "@type": "ItemList",
+    "@id": `${url}#projects`,
+    numberOfItems: projects.length,
+    itemListElement: projects.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${url}#${project.slug}`,
+      name: project.title,
+      item: {
+        "@type": "CreativeWork",
+        name: project.title,
+        description: `${project.category}. ${project.summary}`,
+        image: new URL(project.thumb, siteUrl).toString(),
+        url: `${url}#${project.slug}`,
+      },
+    })),
+  };
 }
