@@ -72,6 +72,19 @@ export default function Home({ initialSection }: { initialSection?: string }) {
       </header>
 
       <section className="hero section-shell" id="home">
+        <video
+          className="hero-bg-video is-active"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/Hero_Section_bg_draxvane.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-bg-overlay" aria-hidden="true" />
+        <div className="hero-bg-glow" aria-hidden="true" />
         <div className="hero-copy">
           <div className="hero-kicker"><span />Tell us what you need. Everything you need is right here.</div>
           <h1>

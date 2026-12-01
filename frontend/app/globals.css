@@ -664,43 +664,82 @@ button, input, select, textarea { font: inherit; }
   background: rgba(37, 99, 235, 0.55);
 }
 
-/* Dark hero: full-bleed premium photograph with a deep navy tint so the
-   headline stays crisp. Kept in one block so the light sections below are
-   untouched by these overrides. */
+/* Dark hero: cinematic background video with a deep navy tint so the headline
+   stays crisp. The photograph stays as a fallback behind the video. */
 .hero {
-  --hero-text: #F4F7FE;
-  --hero-muted: #b4c3dc;
-  --hero-hairline: rgba(196, 208, 232, 0.18);
+  --hero-text: #ffffff;
+  --hero-muted: #d7e3f5;
+  --hero-hairline: rgba(255, 255, 255, 0.16);
   border-bottom-color: var(--hero-hairline);
-  background-color: #06152E;
-  background-image:
-    linear-gradient(90deg, rgba(5, 14, 32, 0.88) 0%, rgba(7, 20, 43, 0.62) 50%, rgba(5, 14, 32, 0.88) 100%),
-    linear-gradient(180deg, rgba(7, 20, 43, 0.4) 0%, rgba(7, 20, 43, 0.12) 45%, rgba(7, 20, 43, 0.82) 100%),
-    url("/images/hero-vip.webp");
-  background-position: center, center, center 45%;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-color: #060f22;
+  background-image: none;
   color: var(--hero-text);
+}
+
+.hero-bg-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  will-change: opacity;
+}
+
+.hero-bg-video.is-active {
+  opacity: 1;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, rgba(4, 12, 30, 0.56) 0%, rgba(7, 20, 43, 0.36) 50%, rgba(4, 12, 30, 0.56) 100%),
+    linear-gradient(180deg, rgba(4, 12, 30, 0.52) 0%, rgba(7, 20, 43, 0.22) 40%, rgba(4, 12, 30, 0.62) 100%);
+}
+
+.hero-bg-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-video-wrap { display: none; }
 }
 
 .hero ::selection { background: rgba(99, 132, 241, 0.35); color: #fff; }
 
 .hero-kicker {
   border-bottom-color: var(--hero-hairline);
-  color: rgba(232, 238, 250, 0.8);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .hero-kicker > span,
 .hero-kicker::after { box-shadow: 0 0 12px rgba(99, 132, 241, 0.45); }
 
 .hero h1 { color: var(--hero-text); }
-.hero .headline-light { color: #A7B4CC; }
+.hero .headline-light { color: #d6e4f5; }
 
 .hero .headline-accent {
   /* background-image (not the shorthand) keeps background-size and
      background-clip:text from the base rule — otherwise the gradient paints
      the box and the transparent glyphs disappear. */
-  background-image: linear-gradient(100deg, #93C5FD 0%, #2563EB 48%, #0B2D6B 100%);
+  background-image: linear-gradient(100deg, #dbeafe 0%, #7dd3fc 45%, #60a5fa 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
