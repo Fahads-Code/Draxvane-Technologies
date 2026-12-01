@@ -5,7 +5,7 @@ export const siteName = "Draxvane Technologies";
 export const defaultTitle = `${siteName} | Your All-in-One Digital Team`;
 
 export const defaultDescription =
-  "Custom software, websites, mobile apps, game development, graphic design, AI pictures and videos, automation, and data-entry support—all from one digital team.";
+  "Draxvane Technologies is a full-service digital agency delivering custom software, websites, mobile apps, game development, graphic design, AI solutions, automation and data operations.";
 
 /* Social scrapers need absolute URLs. Set NEXT_PUBLIC_SITE_URL to the live
    domain in production (Vercel supplies VERCEL_URL automatically). */
