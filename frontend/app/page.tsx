@@ -213,7 +213,7 @@ export default function Home({ initialSection }: { initialSection?: string }) {
           <div className="eyebrow"><span className="eyebrow-line" /> Start with what you need</div>
           <h2>Tell us what<br />you&apos;re working on.</h2>
           <div className="contact-bottom">
-            <p>Software, design, games, automation, or data work—share the task and we&apos;ll help you find the next step.</p>
+            <p>Software, design, games, automation or data work—share the task and we&apos;ll help you find the next step.</p>
             <Link className="button button-primary" href="/contact">
               Start a conversation <ArrowIcon />
             </Link>
