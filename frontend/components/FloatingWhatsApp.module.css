@@ -4,8 +4,8 @@
   bottom: calc(48px + env(safe-area-inset-bottom, 0px));
   z-index: 55;
   display: grid;
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 50%;
@@ -13,21 +13,66 @@
   box-shadow: 0 10px 26px rgba(11, 27, 51, 0.22);
   color: #fff;
   transition: transform 200ms var(--ease), box-shadow 220ms ease, background 220ms ease;
+  animation: whatsapp-float 3.2s ease-in-out infinite;
+}
+
+.button::before,
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+  animation: whatsapp-ripple 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.button::after {
+  animation-delay: 1.4s;
+}
+
+.icon {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.08));
+  animation: whatsapp-nudge 4.8s ease-in-out infinite;
+  transform-origin: center;
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  translate: 0 0;
+  transform: translateY(-2px) scale(1.04);
   background: #20bd5b;
-  box-shadow: 0 14px 30px rgba(11, 27, 51, 0.26);
+  box-shadow: 0 14px 30px rgba(11, 27, 51, 0.26), 0 0 0 8px rgba(37, 211, 102, 0.12);
+  animation-play-state: paused;
 }
 
-.button:active { transform: translateY(0); }
+.button:hover::before,
+.button:hover::after {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+.button:hover .icon {
+  animation-play-state: paused;
+}
+
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(37, 211, 102, 0.35);
+  outline-offset: 3px;
+}
 
 .tooltip {
   position: absolute;
-  right: calc(100% + 10px);
+  right: calc(100% + 12px);
   width: max-content;
-  padding: 7px 11px;
+  padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fff;
@@ -35,10 +80,25 @@
   color: var(--ink);
   font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   opacity: 0;
   pointer-events: none;
-  transform: translateX(4px);
+  transform: translateX(6px);
   transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 2;
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  transform: translateY(-50%) rotate(45deg);
 }
 
 .button:hover .tooltip,
@@ -47,17 +107,79 @@
   transform: translateX(0);
 }
 
+@keyframes whatsapp-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes whatsapp-ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+    opacity: 0.9;
+  }
+  100% {
+    box-shadow: 0 0 0 26px rgba(37, 211, 102, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsapp-nudge {
+  0%,
+  72%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  76% {
+    transform: rotate(-10deg) scale(1.04);
+  }
+  80% {
+    transform: rotate(10deg) scale(1.04);
+  }
+  84% {
+    transform: rotate(-6deg) scale(1.02);
+  }
+  88% {
+    transform: rotate(6deg) scale(1.02);
+  }
+  92% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
 @media (max-width: 620px) {
   .button {
     right: 14px;
     bottom: calc(40px + env(safe-area-inset-bottom, 0px));
-    width: 50px;
-    height: 50px;
+    width: 52px;
+    height: 52px;
   }
-  .tooltip { display: none; }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tooltip {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .button,
-  .tooltip { transition-duration: 0.01ms !important; }
+  .button::before,
+  .button::after,
+  .icon,
+  .tooltip {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .button {
+    translate: none;
+  }
 }

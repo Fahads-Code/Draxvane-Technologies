@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import ChatAssistant from "../components/ChatAssistant";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
 import JsonLd from "../components/JsonLd";
 import ScrollReveal from "../components/ScrollReveal";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollReveal />
         {children}
         <FloatingWhatsApp />
+        <ChatAssistant />
       </body>
     </html>
   );
