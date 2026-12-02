@@ -228,7 +228,6 @@ export default function ChatAssistant() {
 
   const messagesRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const launcherRef = useRef<HTMLButtonElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const streamingRef = useRef(false);
 
@@ -243,6 +242,12 @@ export default function ChatAssistant() {
     if (!hydrated) return;
     persistMessages(messages);
   }, [messages, hydrated]);
+
+  useEffect(() => {
+    const handleOpen = () => setOpen(true);
+    window.addEventListener("draxvane:chat:open", handleOpen);
+    return () => window.removeEventListener("draxvane:chat:open", handleOpen);
+  }, []);
 
   useEffect(() => {
     const el = messagesRef.current;
@@ -261,7 +266,7 @@ export default function ChatAssistant() {
       if (event.key === "Escape") {
         abortRef.current?.abort();
         setOpen(false);
-        launcherRef.current?.focus();
+        document.querySelector<HTMLElement>('[data-chat-trigger="header"]')?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -282,7 +287,7 @@ export default function ChatAssistant() {
   function closePanel() {
     abortRef.current?.abort();
     setOpen(false);
-    launcherRef.current?.focus();
+    document.querySelector<HTMLElement>('[data-chat-trigger="header"]')?.focus();
   }
 
   function clearConversation() {
@@ -404,30 +409,10 @@ export default function ChatAssistant() {
   const showQuickPrompts =
     !streaming && messages.length === 1 && messages[0]?.id === "greeting";
 
+  if (!open) return null;
+
   return (
     <div className={styles.root}>
-      {!open && (
-        <button
-          ref={launcherRef}
-          type="button"
-          className={styles.launcher}
-          onClick={() => setOpen(true)}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          aria-controls="draxvane-assistant"
-          aria-label="Open the Draxvane AI assistant"
-        >
-          <span className={styles.launcherIcon} aria-hidden="true">
-            <SparkleIcon />
-          </span>
-          <span className={styles.launcherText}>
-            <strong>Ask Draxvane</strong>
-            <small>Services, pricing &amp; next steps</small>
-          </span>
-          <span className={styles.liveDot} aria-hidden="true" />
-        </button>
-      )}
-
       {open && (
         <section
           id="draxvane-assistant"

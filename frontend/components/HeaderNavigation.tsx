@@ -213,6 +213,17 @@ export default function HeaderNavigation() {
         >
           About us
         </Link>
+        <button
+          type="button"
+          className="header-cta mobile-menu-cta header-chat-trigger"
+          data-chat-trigger="header-mobile"
+          onClick={() => {
+            setIsMenuOpen(false);
+            window.dispatchEvent(new Event("draxvane:chat:open"));
+          }}
+        >
+          Ask AI
+        </button>
         <Link
           className="header-cta mobile-menu-cta"
           href="/contact"
@@ -221,9 +232,25 @@ export default function HeaderNavigation() {
           Let&apos;s talk <ArrowIcon diagonal />
         </Link>
       </nav>
-      <Link className="header-cta desktop-menu-cta" href="/contact">
-        Let&apos;s talk <ArrowIcon diagonal />
-      </Link>
+      <div className="header-actions">
+        <button
+          type="button"
+          className="header-chat-trigger"
+          data-chat-trigger="header"
+          aria-haspopup="dialog"
+          aria-controls="draxvane-assistant"
+          onClick={() => window.dispatchEvent(new Event("draxvane:chat:open"))}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 18.5 4.5 20l.7-3A8 8 0 1 1 7 18.5Z" />
+            <path d="M8.5 10h7M8.5 13h4.5" />
+          </svg>
+          <span>Ask AI</span>
+        </button>
+        <Link className="header-cta desktop-menu-cta" href="/contact">
+          Let&apos;s talk <ArrowIcon diagonal />
+        </Link>
+      </div>
       <button
         className={`menu-toggle${isMenuOpen ? " is-open" : ""}`}
         type="button"
