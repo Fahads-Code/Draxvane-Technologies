@@ -127,6 +127,8 @@ export default function Home({ initialSection }: { initialSection?: string }) {
         </div>
       </section>
 
+      <ServicesGrid />
+
       <SelectedWork />
 
       <section className="manifesto-section" id="about">
@@ -173,8 +175,6 @@ export default function Home({ initialSection }: { initialSection?: string }) {
           </div>
         </div>
       </section>
-
-      <ServicesGrid />
 
       <section className="approach-section section-shell" id="approach">
         <div className="section-heading approach-heading">

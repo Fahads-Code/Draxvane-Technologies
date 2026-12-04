@@ -1,59 +1,63 @@
-@import "tailwindcss";
-
 /* =====================================================================
-   Draxvane Technologies — enterprise navy / royal-indigo theme
-   Deep navy ink, confident royal-blue accents, calm blue-white surfaces.
-   Single source of truth for layout, colour and motion.
+   Draxvane Technologies — editorial studio theme (2026)
+   Warm paper, near-black ink, one confident cobalt accent, oversized type,
+   thin rules and quiet motion. Single source of truth for layout and colour.
    ===================================================================== */
 
 :root {
   color-scheme: light;
 
-  --background: #F8FBFF;
-  --foreground: #0A1A33;
-  --surface: #ffffff;
-  --surface-soft: #F1F6FD;
-  --surface-blue: #E7F1FF;
+  --background: #F4F1EA;
+  --foreground: #131311;
+  --surface: #FBFAF6;
+  --surface-soft: #ECE8DE;
+  --surface-blue: #E7ECF9;
 
-  --ink: #0A1A33;
-  --ink-soft: #334764;
-  --muted: #5C6D86;
-  --faint: #8A9AB1;
+  --ink: #131311;
+  --ink-soft: #3A3833;
+  --muted: #6B675D;
+  --faint: #918D82;
 
-  --line: rgba(13, 34, 66, 0.1);
-  --line-strong: rgba(13, 34, 66, 0.17);
+  --line: rgba(19, 19, 17, 0.13);
+  --line-strong: rgba(19, 19, 17, 0.26);
 
-  --blue: #0B2D6B;
-  --blue-500: #2563EB;
-  --blue-400: #60A5FA;
-  --sky: #BFDBFE;
-  --violet: #1E40AF;
-  --cyan: #38BDF8;
+  --blue: #173A8F;
+  --blue-500: #2454E6;
+  --blue-400: #6E8DFF;
+  --sky: #C9D6FF;
+  --violet: #0B2D6B;
+  --cyan: #8FB4FF;
 
-  --logo-filter: brightness(0) saturate(100%) invert(10%) sepia(45%) saturate(1800%) hue-rotate(216deg) brightness(93%) contrast(96%);
+  --accent: #1F4ED8;
+  --accent-strong: #1437A6;
+  --paper: #F4F1EA;
+  --paper-2: #ECE8DE;
+  --paper-3: #E2DDD1;
+  --dark: #0C0E11;
+  --dark-2: #14171C;
+  --white: #FFFFFF;
 
-  --shadow-sm: 0 2px 6px rgba(10, 31, 60, 0.04), 0 12px 28px rgba(10, 31, 60, 0.05);
-  --shadow-md: 0 6px 16px rgba(10, 31, 60, 0.05), 0 26px 60px rgba(9, 38, 88, 0.1);
-  --shadow-lg: 0 34px 80px rgba(9, 38, 88, 0.15);
-  --shadow-blue: 0 16px 38px rgba(11, 45, 107, 0.24);
+  --logo-filter: brightness(0);
+  --logo-filter-light: brightness(0) invert(1);
+
+  --shadow-sm: 0 1px 0 rgba(19, 19, 17, 0.04);
+  --shadow-md: 0 24px 60px rgba(19, 19, 17, 0.10);
+  --shadow-lg: 0 40px 90px rgba(19, 19, 17, 0.14);
+  --shadow-blue: 0 14px 34px rgba(31, 78, 216, 0.24);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --shell: min(1360px, calc(100% - 80px));
+  --radius: 4px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-}
-
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
   max-width: 100%;
   overflow-x: clip;
-  /* Instant scrolling: smooth scrolling through a long, layered page forces
-     hundreds of repaints on mobile CPUs and was the main source of lag. */
-  scroll-padding-top: 96px;
+  scroll-padding-top: 104px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -62,25 +66,26 @@ body {
   max-width: 100%;
   min-height: 100vh;
   overflow-x: clip;
-  background:
-    radial-gradient(ellipse at 82% 0%, rgba(37, 99, 235, 0.12), transparent 34rem),
-    radial-gradient(ellipse at 6% 36%, rgba(14, 165, 233, 0.10), transparent 30rem),
-    radial-gradient(ellipse at 68% 100%, rgba(59, 130, 246, 0.11), transparent 34rem),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 
-::selection { background: rgba(37, 99, 235, 0.22); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 4px; }
+::selection { background: rgba(31, 78, 216, 0.2); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .section-shell {
-  width: min(1240px, calc(100% - 64px));
+  width: var(--shell);
   margin-inline: auto;
 }
 

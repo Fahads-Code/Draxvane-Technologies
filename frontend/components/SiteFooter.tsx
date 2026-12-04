@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { services, whatsappUrl } from "../lib/services";
 import { socialProfiles } from "../lib/social";
 
 const socialIcons = {
@@ -35,9 +36,11 @@ function InstagramIcon() {
 }
 
 export default function SiteFooter() {
+  const whatsappLink = whatsappUrl();
+
   return (
-    <footer className="site-footer section-shell">
-      <div className="footer-top">
+    <footer className="site-footer">
+      <div className="footer-main">
         <div className="footer-identity">
           <Link className="brand footer-brand" href="/" aria-label="Draxvane Technologies home">
             <span className="brand-mark">
@@ -46,12 +49,52 @@ export default function SiteFooter() {
                 alt="Draxvane Technologies"
                 width={2090}
                 height={375}
-                sizes="170px"
+                sizes="200px"
                 decoding="async"
               />
             </span>
           </Link>
-          <p>Your all-in-one digital team.</p>
+          <p>
+            One connected team for software, design, games, AI, and digital
+            operations.
+          </p>
+        </div>
+
+        <nav className="footer-nav" aria-label="Footer navigation">
+          <div className="footer-col">
+            <span className="footer-col-title">Explore</span>
+            <Link href="/work">Our work</Link>
+            <Link href="/services">Services</Link>
+            <Link href="/approach">Our approach</Link>
+            <Link href="/about">About us</Link>
+          </div>
+
+          <div className="footer-col">
+            <span className="footer-col-title">Services</span>
+            {services.slice(0, 5).map((service) => (
+              <Link key={service.slug} href={`/services/${service.slug}`}>
+                {service.title}
+              </Link>
+            ))}
+            <Link href="/services">All services</Link>
+          </div>
+
+          <div className="footer-col">
+            <span className="footer-col-title">Start a project</span>
+            <Link href="/contact">Contact us</Link>
+            <Link href="/book">Book a consultation</Link>
+            <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+            <a href="mailto:hello@draxvane.com">hello@draxvane.com</a>
+          </div>
+        </nav>
+      </div>
+
+      <div className="footer-bottom">
+        <div className="footer-legal">
+          <span className="copyright">© 2026 Draxvane Technologies</span>
+          <a href="mailto:hello@draxvane.com">hello@draxvane.com</a>
         </div>
 
         <div className="footer-social" aria-label="Social media links">
@@ -73,11 +116,6 @@ export default function SiteFooter() {
             );
           })}
         </div>
-      </div>
-
-      <div className="footer-bottom">
-        <span className="copyright">© 2026 Draxvane Technologies</span>
-        <a href="mailto:hello@draxvane.com">hello@draxvane.com</a>
       </div>
     </footer>
   );

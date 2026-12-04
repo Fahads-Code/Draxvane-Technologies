@@ -237,6 +237,7 @@ export default function HeaderNavigation() {
           type="button"
           className="header-chat-trigger"
           data-chat-trigger="header"
+          aria-label="Ask AI"
           aria-haspopup="dialog"
           aria-controls="draxvane-assistant"
           onClick={() => window.dispatchEvent(new Event("draxvane:chat:open"))}

@@ -77,16 +77,7 @@ export default function AboutPage() {
         <HeaderNavigation />
       </header>
 
-      <section className="about-hero section-shell">
-        <div className="about-hero-bg" aria-hidden="true">
-          <Image
-            src="/images/about/team-at-work.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-          />
-        </div>
+      <section className="about-hero">
         <div className="about-hero-copy">
           <div className="eyebrow">
             <span className="eyebrow-line" /> Draxvane Technologies · Full-service digital agency
@@ -103,27 +94,16 @@ export default function AboutPage() {
             the work your business needs online.
           </p>
         </div>
-        <div className="about-hero-visual" aria-label="One connected digital team">
-          <div className="about-visual-orbit orbit-outer" aria-hidden="true" />
-          <div className="about-visual-orbit orbit-inner" aria-hidden="true" />
-          <div className="about-visual-core">
-            <span>Draxvane Technologies</span>
-            <strong>Every</strong>
-            <strong>digital need</strong>
-          </div>
-          <div className="about-visual-chip chip-top">
-            <span>01</span>
-            Creative
-          </div>
-          <div className="about-visual-chip chip-right">
-            <span>02</span>
-            Technical
-          </div>
-          <div className="about-visual-chip chip-bottom">
-            <span>03</span>
-            Operational
-          </div>
-        </div>
+        <figure className="about-hero-media">
+          <Image
+            src="/images/about/team-at-work.webp"
+            alt="The Draxvane Technologies team working together"
+            fill
+            sizes="(max-width: 700px) 90vw, 38vw"
+            priority
+          />
+          <figcaption>One connected team</figcaption>
+        </figure>
       </section>
 
       <section className="about-founder-section section-shell">
