@@ -1013,7 +1013,7 @@ main {
 }
 
 /* -------------------------------------------------------------- Approach */
-.approach-section { padding-top: 120px; padding-bottom: 120px; }
+.approach-section { padding-top: 120px; padding-bottom: 90px; }
 .approach-heading { margin-bottom: 56px; }
 
 .steps-grid {
@@ -1156,7 +1156,7 @@ main {
 .work-footer p { font-size: 12px; letter-spacing: 0.02em; }
 
 /* ---------------------------------------------------------------- Studio */
-.studio-section { padding-top: 120px; padding-bottom: 120px; }
+.studio-section { padding-top: 90px; padding-bottom: 120px; }
 .studio-heading { margin-bottom: 56px; }
 
 .studio-grid { gap: 28px; }
@@ -1974,8 +1974,9 @@ main {
 @media (max-width: 900px) {
   .site-header { padding-inline: 24px; }
 
+  .approach-section { padding-bottom: 32px; }
   .work-section { padding-top: 96px; padding-bottom: 88px; }
-  .studio-section { padding-top: 96px; padding-bottom: 96px; }
+  .studio-section { padding-top: 32px; padding-bottom: 96px; }
   .contact-section,
   .about-cta-section { padding-bottom: 96px; }
 
@@ -2022,6 +2023,9 @@ main {
     top: calc(100% + 8px);
     right: 20px;
     left: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     padding: 0;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -2030,10 +2034,23 @@ main {
   }
 
   .main-nav.is-open { padding: 8px; }
+  .main-nav > a,
+  .nav-dropdown { width: 100%; }
+  .nav-dropdown { display: block; }
   .main-nav a { border-radius: var(--radius); font-size: 14px; }
+  .nav-dropdown-trigger { justify-content: space-between; width: 100%; }
   .main-nav a.is-active { background: var(--paper-2); color: var(--ink); }
   .main-nav a.is-active::after { width: 3px; height: 16px; border-radius: 0; background: var(--accent); }
-  .services-dropdown { border-radius: var(--radius); background: var(--paper-2); }
+  .services-dropdown {
+    position: static;
+    width: 100%;
+    margin: 6px 0 8px;
+    padding: 14px 10px 10px;
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    box-shadow: none;
+    transform: none;
+  }
   .main-nav .mobile-menu-cta { border-radius: 999px; background: var(--ink); box-shadow: none; }
   .main-nav .mobile-menu-cta:hover { box-shadow: none; filter: none; background: var(--accent); }
   .main-nav .mobile-menu-cta.header-chat-trigger { border: 1px solid var(--line-strong); background: transparent; color: var(--ink); }
@@ -2083,7 +2100,8 @@ main {
   .manifesto-visual { padding-bottom: 18%; }
   .services-section { padding-top: 88px; padding-bottom: 72px; }
   .work-section { padding-top: 80px; padding-bottom: 72px; }
-  .studio-section { padding-top: 80px; padding-bottom: 80px; }
+  .approach-section { padding-bottom: 63px; }
+  .studio-section { padding-top: 57px; padding-bottom: 80px; }
   .contact-card { padding: 32px 24px; }
   .contact-card h2 { margin: 22px 0 30px; font-size: clamp(42px, 11vw, 64px); }
   .contact-bottom { flex-direction: column; align-items: flex-start; gap: 26px; }
@@ -2149,6 +2167,34 @@ main {
   .contact-aside-image { grid-column: auto; }
   .contact-details div + div { padding-top: 20px; padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
   .work-footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+@media (max-width: 650px) {
+  .hero-actions .text-link {
+    min-height: 50px;
+    padding: 0 22px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    justify-content: center;
+  }
+
+  .hero-actions .text-link:hover {
+    gap: 10px;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  .hero-actions .text-link:hover .arrow-icon {
+    transform: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* Tablet header: drop the chat label and, a little lower, tighten the CTA to

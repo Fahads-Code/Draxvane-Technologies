@@ -216,6 +216,25 @@ export default function ServicesGrid() {
     if (closeServiceTimer.current) clearTimeout(closeServiceTimer.current);
   }, []);
 
+  /* On phones the expanded categories sit below the tapped card, which can be
+     off-screen. Bring the panel into view so the result is obvious without an
+     extra scroll. */
+  useEffect(() => {
+    if (!activeService || window.innerWidth > 650) return;
+    const frame = window.requestAnimationFrame(() => {
+      const detail = document.getElementById(`service-detail-${activeService}`);
+      if (!detail) return;
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      detail.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "nearest",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeService]);
+
   const toggleService = (number: string) => {
     if (closeServiceTimer.current) clearTimeout(closeServiceTimer.current);
 

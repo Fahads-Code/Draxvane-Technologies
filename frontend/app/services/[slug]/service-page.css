@@ -356,7 +356,7 @@
   justify-content: space-between;
   gap: 40px;
   margin-top: 72px;
-  margin-bottom: 0;
+  margin-bottom: 72px;
   padding: 56px;
   overflow: hidden;
   border-radius: var(--radius);
@@ -428,7 +428,7 @@
   .service-fit-card { padding: 22px; }
   .service-proof-card { padding: 14px; }
   .service-proof-copy { padding: 0 8px 8px; }
-  .service-cta-band { margin-top: 52px; padding: 34px 22px; }
+  .service-cta-band { margin-top: 52px; margin-bottom: 48px; padding: 34px 22px; }
   .service-cta-band .service-cta-actions { width: 100%; }
   .service-cta-band .button { justify-content: center; }
   .service-faq summary { font-size: 16px; }

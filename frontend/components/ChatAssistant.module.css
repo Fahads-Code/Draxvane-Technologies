@@ -1,6 +1,6 @@
 .root {
   position: fixed;
-  right: 20px;
+  right: 28px;
   bottom: calc(136px + env(safe-area-inset-bottom, 0px));
   z-index: 56;
 }
@@ -114,7 +114,7 @@
 
 .panel {
   position: fixed;
-  right: 20px;
+  right: 28px;
   bottom: calc(136px + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   display: flex;
@@ -505,7 +505,7 @@
 
 @media (max-width: 620px) {
   .root {
-    right: 14px;
+    right: 24px;
     bottom: calc(120px + env(safe-area-inset-bottom, 0px));
   }
 
