@@ -43,28 +43,15 @@ export default function ContactForm() {
     setStatus("Sending your inquiry...");
 
     try {
-      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-      if (!accessKey) throw new Error("Email service is not configured. Please email company@draxvane.com.");
-
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `New project inquiry: ${service}`,
-          from_name: "Draxvane Website",
-          replyto: email,
-          Name: name,
-          Email: email,
-          Company: company || "Not provided",
-          Service: service,
-          "Project details": message,
-        }),
+        body: JSON.stringify({ name, email, company, service, message, website }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
 
       if (!response.ok || !result?.success) {
-        throw new Error(result?.message || "Could not send your inquiry.");
+        throw new Error(result?.error || "Could not send your inquiry.");
       }
 
       setStatusType("success");

@@ -140,31 +140,24 @@ export default function BookingFlow({
     setError("");
 
     try {
-      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-      if (!accessKey) throw new Error("Email service is not configured. Please email company@draxvane.com.");
-
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key: accessKey,
-          subject: `New consultation request: ${serviceName(details.service)} - ${prettyDate(date)}, ${time}`,
-          from_name: "Draxvane Website",
-          replyto: details.email,
-          "Request type": "Consultation booking",
-          Name: details.name,
-          Email: details.email,
-          "Phone / WhatsApp": details.phone,
-          Company: details.company || "Not provided",
-          Service: serviceName(details.service),
-          Date: prettyDate(date),
-          Time: `${time} (Pakistan time, GMT+5)`,
-          Notes: details.notes || "Not provided",
+          name: details.name,
+          email: details.email,
+          phone: details.phone,
+          company: details.company,
+          service: details.service,
+          notes: details.notes,
+          date,
+          time,
+          website: details.website,
         }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
       if (!response.ok || !result?.success) {
-        throw new Error(result?.message || "We could not save your request.");
+        throw new Error(result?.error || "We could not save your request.");
       }
       setStep("done");
     } catch (requestError) {
