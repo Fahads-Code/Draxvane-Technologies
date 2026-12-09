@@ -33,31 +33,54 @@ export default function ContactForm() {
     const message = String(form.get("message") || "");
     const website = String(form.get("website") || "");
 
+    if (website) {
+      formElement.reset();
+      return;
+    }
+
     setIsSubmitting(true);
     setStatusType("sending");
     setStatus("Sending your inquiry...");
 
     try {
-      const response = await fetch("/api/contact", {
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) throw new Error("Email service is not configured. Please email company@draxvane.com.");
+
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, service, message, website }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New project inquiry: ${service}`,
+          from_name: "Draxvane Website",
+          replyto: email,
+          Name: name,
+          Email: email,
+          Company: company || "Not provided",
+          Service: service,
+          "Project details": message,
+        }),
       });
       const result = await response.json();
 
-      if (!response.ok) throw new Error(result.error || "Could not send your inquiry.");
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || "Could not send your inquiry.");
+      }
 
       setStatusType("success");
-      setStatus("Your inquiry has been sent successfully. We’ll get back to you soon.");
+      setStatus("Your inquiry has been sent successfully. We'll get back to you soon.");
       formElement.reset();
     } catch (error) {
       setStatusType("error");
-      setStatus(error instanceof Error ? error.message : "Could not send your inquiry.");
+      setStatus(
+        error instanceof Error
+          ? error.message
+          : "Could not send your inquiry. Please try again or email company@draxvane.com.",
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
-
   return (
     <form className="contact-form" onSubmit={submitInquiry}>
       <div className="contact-form-heading">

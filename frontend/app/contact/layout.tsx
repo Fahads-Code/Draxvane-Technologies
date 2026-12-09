@@ -24,7 +24,7 @@ export default function ContactLayout({ children }: LayoutProps<"/contact">) {
           name: "Contact Us",
           description,
           type: "ContactPage",
-          contactEmail: "hello@draxvane.com",
+          contactEmail: "company@draxvane.com",
         })}
       />
       {children}

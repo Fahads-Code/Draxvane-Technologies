@@ -140,25 +140,43 @@ export default function BookingFlow({
     setError("");
 
     try {
-      const response = await fetch("/api/booking", {
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) throw new Error("Email service is not configured. Please email company@draxvane.com.");
+
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...details, date, time, timezone: "Asia/Karachi" }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New consultation request: ${serviceName(details.service)} - ${prettyDate(date)}, ${time}`,
+          from_name: "Draxvane Website",
+          replyto: details.email,
+          "Request type": "Consultation booking",
+          Name: details.name,
+          Email: details.email,
+          "Phone / WhatsApp": details.phone,
+          Company: details.company || "Not provided",
+          Service: serviceName(details.service),
+          Date: prettyDate(date),
+          Time: `${time} (Pakistan time, GMT+5)`,
+          Notes: details.notes || "Not provided",
+        }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "We could not save your request.");
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || "We could not save your request.");
+      }
       setStep("done");
     } catch (requestError) {
       setError(
         requestError instanceof Error
           ? requestError.message
-          : "We could not save your request. Please try again.",
+          : "We could not save your request. Please try again or email company@draxvane.com.",
       );
     } finally {
       setSubmitting(false);
     }
   };
-
   const stepLabels: { id: 1 | 2 | 3; label: string }[] = [
     { id: 1, label: "Date & time" },
     { id: 2, label: "Your details" },
