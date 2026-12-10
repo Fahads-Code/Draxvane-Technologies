@@ -3,6 +3,28 @@ import { defaultDescription, siteName, siteUrl } from "./seo";
 
 type Schema = Record<string, unknown>;
 
+// People are declared once, site-wide, so search engines can tie the founder
+// and CEO names to the Draxvane Technologies organisation.
+function person(id: string, name: string, jobTitle: string): Schema {
+  return {
+    "@type": "Person",
+    "@id": `${siteUrl}/about#${id}`,
+    name,
+    jobTitle,
+    url: `${siteUrl}/about`,
+    worksFor: { "@id": `${siteUrl}/#organization` },
+  };
+}
+
+const founder = person("fahad-mehmood", "Fahad Mehmood", "Founder");
+const ceo = person("zara-saleem", "Zara Saleem", "CEO");
+const teamMembers = [
+  person("muneeb-mushtaq", "Muneeb Mushtaq", "Co-founder"),
+  person("syed-abdul-babar", "Syed Abdul Babar", "Co-founder"),
+  person("esha-wajahat", "Esha Wajahat", "Team Lead, WordPress & Shopify Developer"),
+  person("anila-bashir", "Anila Bashir", "WordPress & Shopify Developer"),
+];
+
 const organization: Schema = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
@@ -17,6 +39,14 @@ const organization: Schema = {
   },
   email: "hello@draxvane.com",
   description: defaultDescription,
+  founder: { "@id": `${siteUrl}/about#fahad-mehmood` },
+  employee: [
+    { "@id": `${siteUrl}/about#zara-saleem` },
+    { "@id": `${siteUrl}/about#muneeb-mushtaq` },
+    { "@id": `${siteUrl}/about#syed-abdul-babar` },
+    { "@id": `${siteUrl}/about#esha-wajahat` },
+    { "@id": `${siteUrl}/about#anila-bashir` },
+  ],
   sameAs: socialProfiles.map((profile) => profile.url),
   contactPoint: [
     {
@@ -39,7 +69,7 @@ const website: Schema = {
 
 export const siteSchema = {
   "@context": "https://schema.org",
-  "@graph": [organization, website],
+  "@graph": [organization, website, founder, ceo, ...teamMembers],
 };
 
 type PageSchema = {

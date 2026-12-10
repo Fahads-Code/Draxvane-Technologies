@@ -1,5 +1,5 @@
-/* =====================================================================
-   Draxvane Technologies — editorial studio theme (2026)
+﻿/* =====================================================================
+   Draxvane Technologies â€” editorial studio theme (2026)
    This file is imported after globals.css and intentionally overrides the
    previous navy/indigo visual language. Layout structure and behaviour stay
    the same; colour, type, spacing, surfaces and motion are rebuilt.
@@ -1303,6 +1303,18 @@ main {
   line-height: 1.6;
 }
 
+.footer-identity .footer-leadership {
+  max-width: 260px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.footer-identity .footer-leadership strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .footer-nav {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1610,35 +1622,139 @@ main {
 
 .work-page-cta > div:last-child p { max-width: 420px; font-size: 15px; line-height: 1.7; }
 
+/* ------------------------------------------------------------- Agency video */
+.agency-video-section {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.agency-video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.agency-video-copy h2 {
+  margin: 24px 0 18px;
+  color: var(--ink);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+}
+
+.agency-video-copy h2 span {
+  color: var(--accent);
+}
+
+.agency-video-copy p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.agency-video-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #0c0e11;
+  aspect-ratio: 16 / 10;
+}
+
+.agency-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.agency-video-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 28px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.agency-video-sound:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.agency-video-sound svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
 /* ------------------------------------------------------------- About page */
 .about-page { background: var(--paper); }
 
 .about-page .about-hero {
-  display: grid;
-  width: var(--shell);
-  max-width: 1360px;
-  min-height: 0;
-  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.72fr);
-  align-items: center;
-  gap: clamp(40px, 6vw, 96px);
-  margin-inline: auto;
-  padding: clamp(64px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
-  overflow: visible;
-  border-bottom: 0;
-  background: none;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: none;
+  min-height: 78vh;
+  margin-inline: 0;
+  padding: 180px max(40px, calc((100vw - 1360px) / 2)) 88px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--dark);
 }
 
-.about-page .about-hero::before { display: none; }
-.about-hero-bg { display: none; }
+.about-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
 
-.about-hero-copy { max-width: none; padding-block: 0; }
+.about-hero-bg img {
+  object-fit: cover;
+  filter: saturate(0.55) contrast(1.05) brightness(0.72);
+}
 
-.about-page .about-hero .eyebrow { color: var(--muted); }
-.about-page .about-hero .eyebrow-line { background: var(--accent); }
+.about-page .about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  background:
+    linear-gradient(90deg, rgba(6, 7, 9, 0.94) 0%, rgba(6, 7, 9, 0.66) 48%, rgba(6, 7, 9, 0.28) 100%),
+    linear-gradient(0deg, rgba(6, 7, 9, 0.88) 0%, transparent 58%);
+}
+
+.about-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  padding-block: 0;
+}
+
+.about-page .about-hero .eyebrow { color: rgba(255, 255, 255, 0.6); }
+.about-page .about-hero .eyebrow-line { background: var(--blue-400); }
 
 .about-page .about-hero h1 {
   margin: 28px 0 26px;
-  color: var(--ink);
+  color: #fff;
   font-size: clamp(52px, 7.4vw, 104px);
   font-weight: 500;
   letter-spacing: -0.07em;
@@ -1651,43 +1767,19 @@ main {
   -webkit-background-clip: initial;
   background-clip: initial;
   -webkit-text-fill-color: currentColor;
-  color: var(--accent);
+  color: #9db4ff;
 }
 
 .about-page .about-hero-copy > p {
-  max-width: 560px;
-  color: var(--muted);
+  max-width: 600px;
+  color: rgba(255, 255, 255, 0.72);
   font-size: 17px;
   line-height: 1.72;
 }
 
-.about-hero-media {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper-3);
-}
-
-.about-hero-media img { object-fit: cover; filter: grayscale(0.16) saturate(0.9); }
-
-.about-hero-media figcaption {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  padding: 8px 12px;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.about-founder-section { gap: 20px; padding-top: 16px; padding-bottom: 112px; }
+.about-founder-section { gap: 20px; padding-top: 72px; padding-bottom: 112px; }
+.about-leadership-heading { margin-bottom: 12px; align-items: end; }
+.about-leadership-heading > p { max-width: 520px; }
 
 .about-person-card {
   min-height: 0;
@@ -1738,12 +1830,70 @@ main {
   letter-spacing: -0.055em;
 }
 
-.about-leadership-grid { gap: 20px; }
+.about-leadership-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.about-cofounders-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
 
 .about-leadership-grid .about-ceo-card {
-  padding: 38px;
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: stretch;
+  padding: 36px;
   border-color: var(--line);
-  background: var(--paper-2);
+  background: linear-gradient(180deg, var(--paper-2) 0%, var(--surface) 100%);
+}
+
+.about-ceo-mark {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 220px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgba(37, 99, 235, 0.06) 0%, rgba(37, 99, 235, 0) 100%),
+    var(--paper-3);
+}
+
+.about-ceo-initials {
+  margin-top: auto;
+  color: var(--ink);
+  font-size: clamp(56px, 5vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.about-ceo-mark-line {
+  width: 40px;
+  height: 2px;
+  margin: 20px 0 14px;
+  background: var(--accent);
+}
+
+.about-ceo-mark-label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+
+.about-ceo-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .about-leadership-grid .about-ceo-card .about-person-role::before {
@@ -1751,6 +1901,29 @@ main {
   height: 5px;
   background: var(--accent);
   box-shadow: none;
+}
+
+.about-ceo-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.about-ceo-focus span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .about-person-copy h2,
@@ -1766,49 +1939,54 @@ main {
 
 .about-page .about-cofounder-card .about-founder-photo { width: 150px; height: 180px; }
 
-.about-specialists-section { padding-top: 96px; padding-bottom: 120px; border-top: 1px solid var(--line); }
-.about-specialists-heading { margin-bottom: 48px; }
+.about-values-section { padding-top: 96px; padding-bottom: 120px; border-top: 1px solid var(--line); }
+.about-values-heading { margin-bottom: 48px; align-items: end; }
+.about-values-heading > p { max-width: 520px; }
 
-.about-page .about-team-card {
-  min-height: 0;
-  padding: 32px;
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about-value-card {
+  padding: 32px 30px;
   border: 1px solid var(--line);
-  border-left: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: none;
+  transition: transform 220ms ease, border-color 220ms ease;
 }
 
-.about-page .about-team-lead-card {
-  min-height: 0;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 72px);
-  padding: 36px;
-  border: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper-2);
-  box-shadow: none;
+.about-value-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink);
 }
 
-.about-team-lead-visual {
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--paper-3);
+.about-value-index {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
 }
 
-.about-team-lead-scrim { background: linear-gradient(160deg, rgba(12, 14, 17, 0.2), rgba(12, 14, 17, 0.64)); }
-.about-team-lead-orbit { border-color: rgba(255, 255, 255, 0.32); }
-
-.about-team-lead-monogram {
-  border: 3px solid rgba(255, 255, 255, 0.9);
-  background: var(--accent);
-  box-shadow: none;
+.about-value-card h3 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
-.about-team-lead-card .about-person-copy h3 { font-size: clamp(32px, 3.6vw, 48px); font-weight: 500; letter-spacing: -0.055em; }
-.about-team-lead-title { color: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-.about-team-lead-copy p { font-size: 15px; }
+.about-value-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
 
 /* ----------------------------------------------------------- Contact page */
 .contact-page { background: var(--paper); }
@@ -1966,8 +2144,8 @@ main {
 /* -------------------------------------------------------------- Responsive */
 @media (max-width: 1100px) {
   .work-page-hero,
-  .contact-page-hero { padding-inline: 40px; }
-  .about-page .about-hero { width: min(100% - 80px, 1100px); }
+  .contact-page-hero,
+  .about-page .about-hero { padding-inline: 40px; }
   .footer-main { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 }
 
@@ -1981,25 +2159,20 @@ main {
   .about-cta-section { padding-bottom: 96px; }
 
   .work-page-hero,
-  .contact-page-hero { padding-inline: 24px; }
-  .work-page-hero { min-height: 620px; padding-top: 140px; }
-  .contact-page-hero { min-height: 620px; padding-top: 140px; }
+  .contact-page-hero,
+  .about-page .about-hero { padding-inline: 24px; }
+  .work-page-hero,
+  .contact-page-hero,
+  .about-page .about-hero { min-height: 620px; padding-top: 140px; }
 
   .work-page-hero h1,
-  .contact-page-copy h1 { font-size: clamp(48px, 9vw, 82px); }
-
-  .about-page .about-hero {
-    width: min(100% - 48px, 900px);
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.7fr);
-    gap: 40px;
-  }
-
-  .about-page .about-hero h1 { font-size: clamp(48px, 8.4vw, 78px); }
-  .about-hero-media { aspect-ratio: 4 / 4.6; }
+  .contact-page-copy h1,
+  .about-page .about-hero h1 { font-size: clamp(48px, 9vw, 82px); }
   .about-founder-feature-card { grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 28px; }
   .about-founder-feature-card .about-founder-photo { width: 260px; height: 320px; }
-  .about-page .about-team-lead-card { grid-template-columns: 230px minmax(0, 1fr); }
-  .about-team-lead-visual { width: 230px; height: 240px; }
+  .about-leadership-grid .about-ceo-card { grid-template-columns: minmax(0, 1fr); }
+  .about-ceo-mark { min-height: 180px; }
+  .about-values-grid { grid-template-columns: minmax(0, 1fr); }
 
   .contact-page-hero { grid-template-columns: minmax(0, 1fr) 280px; }
   .site-footer { padding-inline: 24px; }
@@ -2139,25 +2312,27 @@ main {
   .contact-form-footer .button { width: 100%; }
 
   .about-page .about-hero {
-    width: calc(100% - 40px);
-    grid-template-columns: minmax(0, 1fr);
-    gap: 42px;
-    padding: 96px 0 64px;
+    width: 100%;
+    min-height: 72vh;
+    padding: 128px 20px 56px;
   }
 
   .about-page .about-hero h1 { font-size: clamp(42px, 11.4vw, 64px); }
   .about-page .about-hero-copy > p { font-size: 15px; }
-  .about-hero-media { aspect-ratio: 4 / 4.4; }
   .about-founder-section { padding-top: 8px; padding-bottom: 80px; }
   .about-founder-feature-card { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 24px; }
   .about-founder-feature-card .about-founder-photo { width: min(280px, 100%); height: 330px; }
-  .about-leadership-grid .about-ceo-card { padding: 28px 24px; }
+  .about-leadership-grid .about-ceo-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 24px;
+  }
+  .about-ceo-mark { min-height: 160px; padding: 24px; }
+  .about-cofounders-grid { grid-template-columns: minmax(0, 1fr); }
   .about-page .about-cofounder-card { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 18px; }
   .about-page .about-cofounder-card .about-founder-photo { width: 112px; height: 140px; }
-  .about-specialists-section { padding-top: 72px; padding-bottom: 84px; }
-  .about-page .about-team-card { padding: 24px; }
-  .about-page .about-team-lead-card { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 28px; padding: 26px 22px; }
-  .about-team-lead-visual { width: min(280px, 100%); height: 220px; }
+  .about-values-section { padding-top: 72px; padding-bottom: 84px; }
+  .about-value-card { padding: 24px; }
 }
 
 @media (max-width: 480px) {
@@ -2306,3 +2481,18 @@ main {
   .case-feature-item,
   .about-person-card { transition: none; }
 }
+
+@media (max-width: 900px) {
+  .agency-video-section { padding-top: 72px; padding-bottom: 72px; }
+  .agency-video-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .agency-video-copy p { max-width: none; }
+}
+
+@media (max-width: 640px) {
+  .agency-video-section { padding-top: 56px; padding-bottom: 56px; }
+  .agency-video-frame { aspect-ratio: 16 / 10; }
+}
+
+
+
+

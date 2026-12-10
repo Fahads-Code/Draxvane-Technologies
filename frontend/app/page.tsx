@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AgencyVideo from "../components/AgencyVideo";
 import HeaderNavigation from "../components/HeaderNavigation";
 import HeroPhrase from "../components/HeroPhrase";
 import SectionScroll from "../components/SectionScroll";
@@ -130,6 +131,8 @@ export default function Home({ initialSection }: { initialSection?: string }) {
       <ServicesGrid />
 
       <SelectedWork />
+
+      <AgencyVideo />
 
       <section className="manifesto-section" id="about">
         <div className="manifesto-inner section-shell">

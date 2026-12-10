@@ -58,6 +58,9 @@ export default function SiteFooter() {
             One connected team for software, design, games, AI, and digital
             operations.
           </p>
+          <p className="footer-leadership">
+            Founder <strong>Fahad Mehmood</strong> · CEO <strong>Zara Saleem</strong>
+          </p>
         </div>
 
         <nav className="footer-nav" aria-label="Footer navigation">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeaderNavigation from "../../components/HeaderNavigation";
@@ -22,11 +22,29 @@ const cofounders = [
   },
 ];
 
+const values = [
+  {
+    title: "Built around real needs",
+    description:
+      "We start by understanding your business, your users, and what success actually looks like before we design or build anything.",
+  },
+  {
+    title: "One team, start to finish",
+    description:
+      "Design, development, and support stay connected, so nothing gets lost between handoffs and every detail works together.",
+  },
+  {
+    title: "Quality you can rely on",
+    description:
+      "We care about the details that make digital work useful, polished, and ready to grow with your business.",
+  },
+];
+
 const aboutDescription =
-  "Meet the Draxvane Technologies team, a full-service digital agency for software, websites, mobile apps, design, games, AI, and digital operations.";
+  "Meet the Draxvane Technologies team: Fahad Mehmood (Founder) and Zara Saleem (CEO) lead a full-service digital agency for software, websites, mobile apps, design, games, AI, and digital operations.";
 
 export const metadata: Metadata = createMetadata({
-  title: "About Us | Draxvane Technologies",
+  title: "About Us | Founder Fahad Mehmood & CEO Zara Saleem | Draxvane Technologies",
   description: aboutDescription,
   path: "/about",
   ogTitle: "Meet the team",
@@ -78,9 +96,19 @@ export default function AboutPage() {
       </header>
 
       <section className="about-hero">
+        <div className="about-hero-bg" aria-hidden="true">
+          <Image
+            src="/images/workspace.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            preload
+            decoding="sync"
+          />
+        </div>
         <div className="about-hero-copy">
           <div className="eyebrow">
-            <span className="eyebrow-line" /> Draxvane Technologies · Full-service digital agency
+            <span className="eyebrow-line" /> Draxvane Technologies &middot; Full-service digital agency
           </div>
           <h1>
             Digital work,
@@ -90,23 +118,25 @@ export default function AboutPage() {
           <p>
             Draxvane Technologies is a full-service digital agency. We design,
             build, and support websites, apps, custom software, games, brands,
-            AI workflows, and digital operations—with one connected team for
+            AI workflows, and digital operations&mdash;with one connected team for
             the work your business needs online.
           </p>
         </div>
-        <figure className="about-hero-media">
-          <Image
-            src="/images/about/team-at-work.webp"
-            alt="The Draxvane Technologies team working together"
-            fill
-            sizes="(max-width: 700px) 90vw, 38vw"
-            priority
-          />
-          <figcaption>One connected team</figcaption>
-        </figure>
       </section>
 
       <section className="about-founder-section section-shell">
+        <div className="section-heading about-leadership-heading">
+          <div>
+            <div className="eyebrow">
+              <span className="eyebrow-line" /> Leadership
+            </div>
+            <h2>The people <span>behind Draxvane.</span></h2>
+          </div>
+          <p>
+            A focused team leading the work with clarity, care, and a shared
+            commitment to building things that matter.
+          </p>
+        </div>
         <div className="about-person-card about-founder-card about-founder-feature-card">
           <div className="about-founder-photo">
             <Image
@@ -134,7 +164,12 @@ export default function AboutPage() {
         </div>
         <div className="about-leadership-grid">
           <div className="about-person-card about-founder-card about-ceo-card">
-            <div className="about-person-copy">
+            <div className="about-ceo-mark" aria-hidden="true">
+              <span className="about-ceo-initials">ZS</span>
+              <span className="about-ceo-mark-line" />
+              <span className="about-ceo-mark-label">Chief Executive Officer</span>
+            </div>
+            <div className="about-person-copy about-ceo-copy">
               <span className="about-person-role">CEO</span>
               <h2>
                 <span>Zara</span>
@@ -146,6 +181,11 @@ export default function AboutPage() {
                 plans, keeps every team aligned, and makes sure each release is
                 useful, polished, and built to last.
               </p>
+              <div className="about-ceo-focus" aria-label="Focus areas">
+                <span>Strategy</span>
+                <span>Delivery</span>
+                <span>Client partnerships</span>
+              </div>
             </div>
           </div>
           <div className="about-cofounders-grid">
@@ -173,53 +213,28 @@ export default function AboutPage() {
         </div>
       </section>
 
-      
-
-      <section className="about-specialists-section section-shell">
-        <div className="section-heading about-specialists-heading">
+      <section className="about-values-section section-shell">
+        <div className="section-heading about-values-heading">
           <div>
             <div className="eyebrow">
-              <span className="eyebrow-line" />Our people
+              <span className="eyebrow-line" /> What we stand for
             </div>
-            <h2>Good work starts with <span>the right people.</span></h2>
+            <h2>Thoughtful work, <span>built with care.</span></h2>
           </div>
           <p>
-            A small team, clear ownership, and no hand-offs to people who don&apos;t
-            know your project. Esha leads our WordPress and Shopify work.
+            The way we work matters as much as what we deliver. These are the
+            principles that guide every project we take on.
           </p>
         </div>
 
-        <div className="about-team-grid about-team-lead-grid">
-          <article className="about-person-card about-team-card about-team-lead-card">
-            <div className="about-team-lead-visual" aria-hidden="true">
-              <Image
-                src="/images/about/wordpress-shopify-sm.webp"
-                alt=""
-                fill
-                sizes="(max-width: 700px) 260px, 290px"
-                loading="lazy"
-              />
-              <span className="about-team-lead-scrim" />
-              <div className="about-team-lead-orbit" />
-              <div className="about-team-lead-monogram">EW</div>
-              <span className="about-lead-chip about-lead-chip-wordpress">
-                <span>W</span> WordPress
-              </span>
-              <span className="about-lead-chip about-lead-chip-shopify">
-                <span>S</span> Shopify
-              </span>
-            </div>
-            <div className="about-person-copy about-team-lead-copy">
-              <span className="about-person-role">Team Lead</span>
-              <h3>Esha Wajahat</h3>
-              <span className="about-team-lead-title">WordPress &amp; Shopify Developer</span>
-              <p>
-                Esha handles our WordPress and Shopify work. She builds themes,
-                sets up stores, and sorts out the small things that make a site
-                easy to use and easy to update.
-              </p>
-            </div>
-          </article>
+        <div className="about-values-grid">
+          {values.map((value, index) => (
+            <article className="about-value-card" key={value.title}>
+              <span className="about-value-index">0{index + 1}</span>
+              <h3>{value.title}</h3>
+              <p>{value.description}</p>
+            </article>
+          ))}
         </div>
       </section>
 
